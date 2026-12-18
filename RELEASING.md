@@ -20,11 +20,13 @@ hvigorw assembleHap --mode module -p product=default -p buildMode=debug --no-dae
 
 产物：`entry/build/default/outputs/default/entry-default-signed.hap`
 
-把它复制到本仓库并按版本命名：
+只发布 `harmony-cast-only` 分支构建的「ZeehoX 投屏」（`com.arter.zeehox.cast`），**不要发布 `main` 的完整版**：
+完整版字节码内含官方协议凭据，`.hap` 可被反编译。安装包只作为 Release 附件上传，**不要提交进本仓库**。
+
+上传前检查字节码里没有协议凭据（输出应为空）：
 
 ```bash
-cp harmony-shell/entry/build/default/outputs/default/entry-default-signed.hap \
-   ../zeehox-release/zeehox-<版本>.hap
+unzip -p zeehox-<版本>.hap ets/modules.abc | strings | grep -E 'tapi\.zeehoev|cfmoto-x-sign|APP_SECRET|ProtocolCredentials'
 ```
 
 > 当前产物是**调试签名**（default 签名配置），只能装到已加入签名设备白名单的设备。
@@ -62,7 +64,7 @@ token 在 <https://github.com/settings/tokens/new> 生成（勾 `repo`，组织�
 把 `index.html` 和 `README.md` 里的：
 
 - 版本号、文件大小
-- 下载按钮链接（指向仓库内 `./zeehox-<版本>.hap` 或 Release 资源 URL）
+- 下载按钮链接（指向 Release 资源 URL，不放仓库内文件）
 - 若签名/白名单有变，更新说明文字
 
 改完提交并推送 `main`，GitHub Pages 会自动重建。

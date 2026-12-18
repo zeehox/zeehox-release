@@ -85,16 +85,22 @@
 
   <div class="download">
     <div class="ver">
-      <b>ZeehoX v0.22.1</b>
-      <span>HarmonyOS NEXT · 包名 com.arter.zeehoo · 3.2 MB</span>
+      <b>ZeehoX 投屏</b>
+      <span>HarmonyOS NEXT · 包名 com.arter.zeehox.cast · 签名包即将发布</span>
     </div>
-    <a class="btn" href="./zeehox-0.22.1.hap">下载 zeehox-0.22.1.hap</a>
+    <a class="btn" href="https://github.com/zeehox/zeehox-release/releases/latest">Releases 下载</a>
     <a class="btn secondary" href="https://github.com/zeehox/zeehox-release">仓库</a>
   </div>
   <p class="note">
     鸿蒙应用正式分发走华为应用市场（AppGallery）。本页介绍的是在<strong>开发者模式</strong>设备上，用命令行工具 <code>hdc</code> 侧载安装
     <code>.hap</code> 安装包。<strong>本包为调试签名</strong>：只能装进已加入签名设备白名单的设备——需要先把你的设备 UDID
-    （<code>hdc shell bm get --udid</code>）发给开发者加入白名单（上限约 100 台），换白名单后会重新签名发新包。
+    （<code>hdc shell bm get --udid</code>）私信开发者加入白名单，加入后会重新签名并在 Releases 发布新包。
+    只提供已签名的安装包，不提供未签名包。
+  </p>
+  <p class="note">
+    <strong>需要签名请联系开发者：</strong>抖音 ID <code>79107510411</code>（私信），或邮件 arterforyou1206@gmail.com。
+    发送 UDID 与手机型号，注明「ZeehoX 投屏」；UDID 属于设备标识，请不要公开贴出。
+    详细图文教程（含开发者模式、WorkBuddy 代装）：<a href="https://zeehox.github.io/zeehox-pages/install.html">安装 ZeehoX 投屏</a>。
   </p>
 
   <h2>1. 设备准备（手机 / 平板）</h2>
@@ -156,27 +162,27 @@ hdc list targets</code></pre></li>
     </ol>
   </div>
 
-  <h2>3. 安装 ZeehoX</h2>
+  <h2>3. 安装 ZeehoX 投屏</h2>
   <div class="card">
-    <p>从上方 <strong>Releases</strong> 下载 <code>.hap</code>（例如 <code>zeehox.hap</code>），确认设备已连接后安装：</p>
+    <p>从上方 <strong>Releases</strong> 下载 <code>.hap</code>（例如 <code>zeehox.hap</code>），手机保持解锁并已连接，然后安装：</p>
     <pre><code>hdc list targets            # 应列出设备序列号, 而不是 [Empty]
 hdc install zeehox.hap      # 安装, 成功会提示 install bundle successfully</code></pre>
     <p class="muted">多设备时指定目标：<code>hdc -t &lt;序列号&gt; install zeehox.hap</code>。</p>
     <p>卸载：</p>
-    <pre><code>hdc uninstall com.arter.zeehoo</code></pre>
+    <pre><code>hdc uninstall com.arter.zeehox.cast</code></pre>
   </div>
 
   <h2>常见问题</h2>
   <div class="card">
     <ul>
-      <li><strong>签名错误 / 安装被拒（设备不在白名单）</strong>：本包为调试签名，只有加入签名设备白名单的设备能装。取设备 UDID：<code>hdc shell bm get --udid</code>，把输出的串发给开发者，加入 AppGallery Connect 调试 profile 的设备列表（上限约 100 台）后会重新签名发新包。换签名的包需先 <code>hdc uninstall com.arter.zeehoo</code> 再装。</li>
+      <li><strong>签名错误 / 安装被拒（设备不在白名单）</strong>：本包为调试签名，只有加入签名设备白名单的设备能装。取设备 UDID：<code>hdc shell bm get --udid</code>，私信开发者（抖音 ID 79107510411）加入白名单，之后到 Releases 下载新发布的签名包。换签名的包需先 <code>hdc uninstall com.arter.zeehox.cast</code> 再装。</li>
       <li><strong>list targets 为 [Empty]</strong>：确认 USB 调试已开、授权框已点允许；执行 <code>hdc kill</code> 再 <code>hdc list targets</code> 重启服务；换数据线 / USB 口。</li>
       <li><strong>版本未更新</strong>：客户端按 versionCode 判新；同号覆盖可能提示已安装，必要时先卸载再装。</li>
     </ul>
   </div>
 
   <footer>
-    <span>ZeehoX · HarmonyOS · 开发者 arter · arterforyou1206@gmail.com</span><br />
+    <span>ZeehoX · HarmonyOS · 开发者 arter · 抖音 ID 79107510411 · arterforyou1206@gmail.com</span><br />
     <span>主题预览 <a href="https://zeehox.github.io/zeehox-pages/" rel="noopener">zeehox-pages</a></span>
   </footer>
 </div>
