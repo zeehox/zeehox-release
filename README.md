@@ -48,3 +48,7 @@ hdc uninstall com.arter.zeehox.cast   # 卸载
 完整图文见在线页面：<https://zeehox.github.io/zeehox-release/>
 
 开发者 arter · arterforyou1206@gmail.com
+
+## 隐私政策
+
+公开页：<https://zeehox.github.io/zeehox-release/privacy.html>
