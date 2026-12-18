@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>ZeehoX 下载与安装 · HarmonyOS</title>
+<style>
+  :root {
+    --bg: #0b0d12;
+    --panel: #141821;
+    --panel2: #1b2130;
+    --line: #262d3b;
+    --text: #e8edf6;
+    --muted: #8a93a6;
+    --accent: #2b74ff;
+    --code: #0e1219;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(1200px 600px at 50% -10%, #16233f 0%, var(--bg) 60%) fixed;
+    color: var(--text);
+    font: 15px/1.7 -apple-system, "PingFang SC", "Microsoft YaHei", Segoe UI, Roboto, sans-serif;
+    padding: 28px 16px 72px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  header h1 { font-size: 24px; margin: 0 0 8px; letter-spacing: .3px; }
+  header .sub { color: var(--muted); margin: 0 0 4px; }
+  header .en { color: var(--muted); font-size: 13px; }
+  .download {
+    display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+    margin: 22px 0 8px; padding: 18px 20px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+  }
+  .download .ver { display: flex; flex-direction: column; }
+  .download .ver b { font-size: 17px; }
+  .download .ver span { color: var(--muted); font-size: 13px; }
+  .btn {
+    margin-left: auto; display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent); color: #fff; text-decoration: none;
+    padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 15px;
+  }
+  .btn.secondary { background: var(--panel2); color: var(--text); border: 1px solid var(--line); }
+  h2 { font-size: 18px; margin: 34px 0 10px; }
+  h3 { font-size: 15px; margin: 20px 0 6px; color: var(--accent); }
+  p, li { color: #d4dae6; }
+  .muted { color: var(--muted); }
+  ol, ul { padding-left: 22px; }
+  code {
+    background: var(--code); border: 1px solid var(--line); border-radius: 6px;
+    padding: 1px 6px; font-size: 13px; font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  pre {
+    background: var(--code); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 16px; overflow-x: auto; margin: 10px 0;
+  }
+  pre code { background: none; border: none; padding: 0; font-size: 13px; line-height: 1.6; }
+  .tabs { display: flex; gap: 8px; margin: 14px 0 0; flex-wrap: wrap; }
+  .tabs button {
+    background: var(--panel); color: var(--muted); border: 1px solid var(--line);
+    border-radius: 999px; padding: 7px 16px; font-size: 14px; cursor: pointer;
+  }
+  .tabs button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .os { display: none; }
+  .os.active { display: block; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+    padding: 2px 18px 14px; margin-top: 12px;
+  }
+  .note {
+    margin: 14px 0; padding: 12px 14px; font-size: 13px; color: var(--muted);
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+  }
+  footer { margin-top: 40px; color: var(--muted); font-size: 12px; text-align: center; }
+  footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>ZeehoX 下载与安装</h1>
+    <p class="sub">ZeehoX 是专为 <strong>HarmonyOS NEXT</strong> 原生打造的 ZEEHO 第三方面板（ArkTS / ArkUI）。</p>
+    <p class="en">Download &amp; install guide for the native HarmonyOS build (.hap sideload).</p>
+  </header>
+
+  <div class="download">
+    <div class="ver">
+      <b>ZeehoX v0.22.1</b>
+      <span>HarmonyOS NEXT · 包名 com.arter.zeehoo</span>
+    </div>
+    <a class="btn" href="https://github.com/zeehox/zeehox-release/releases/latest">下载 .hap（Releases）</a>
+    <a class="btn secondary" href="https://github.com/zeehox/zeehox-release/releases">全部版本</a>
+  </div>
+  <p class="note">
+    鸿蒙应用正式分发走华为应用市场（AppGallery）。本页介绍的是在<strong>开发者模式</strong>设备上，用命令行工具 <code>hdc</code> 侧载安装
+    <code>.hap</code> 安装包；<code>.hap</code> 必须是已签名且设备信任的签名，否则会被系统拒绝安装。
+  </p>
+
+  <h2>1. 设备准备（手机 / 平板）</h2>
+  <div class="card">
+    <ol>
+      <li>打开<strong>开发者模式</strong>：<span class="muted">设置 → 关于本机 → 连续点击「版本号」7 次。</span></li>
+      <li>打开 <strong>USB 调试</strong>：<span class="muted">设置 → 系统 → 开发者选项 → 开启「USB 调试」。</span></li>
+      <li>用数据线连接电脑，设备弹出授权框时点 <strong>允许</strong>。</li>
+    </ol>
+  </div>
+
+  <h2>2. 在电脑上安装 hdc 工具</h2>
+  <p class="muted">
+    <code>hdc</code>（HarmonyOS Device Connector）来自华为「Command Line Tools for HarmonyOS」，
+    或随 DevEco Studio 一起安装。三种系统选对应的命令行工具包即可。
+  </p>
+
+  <div class="tabs">
+    <button data-os="win" class="active">Windows</button>
+    <button data-os="mac">macOS</button>
+    <button data-os="linux">Linux</button>
+  </div>
+
+  <div class="os win active card">
+    <h3>Windows</h3>
+    <ol>
+      <li>到华为开发者官网下载 <strong>Command Line Tools</strong>（或安装 DevEco Studio）。</li>
+      <li>解压后，<code>hdc.exe</code> 在 <code>command-line-tools\sdk\default\openharmony\toolchains\</code> 下。</li>
+      <li>把该 <code>toolchains</code> 目录加入系统 <code>PATH</code>（或直接在该目录里打开 PowerShell）。</li>
+      <li>验证：<pre><code>hdc -v
+hdc list targets</code></pre></li>
+    </ol>
+  </div>
+
+  <div class="os mac card">
+    <h3>macOS</h3>
+    <ol>
+      <li>下载 macOS 版 <strong>Command Line Tools</strong> 并解压。</li>
+      <li>把 toolchains 目录加入 PATH：<pre><code>export PATH="$PATH:$HOME/command-line-tools/sdk/default/openharmony/toolchains"
+chmod +x "$HOME/command-line-tools/sdk/default/openharmony/toolchains/hdc"</code></pre></li>
+      <li>首次运行若被拦截，到「系统设置 → 隐私与安全性」点<strong>仍要打开</strong>。</li>
+      <li>验证：<pre><code>hdc -v
+hdc list targets</code></pre></li>
+    </ol>
+  </div>
+
+  <div class="os linux card">
+    <h3>Linux</h3>
+    <ol>
+      <li>下载 Linux 版 <strong>Command Line Tools</strong> 并解压。</li>
+      <li>加入 PATH 并赋可执行权限：<pre><code>export PATH="$PATH:$HOME/command-line-tools/sdk/default/openharmony/toolchains"
+chmod +x "$HOME/command-line-tools/sdk/default/openharmony/toolchains/hdc"</code></pre></li>
+      <li>若 <code>hdc list targets</code> 认不到设备，多为 USB 权限问题，添加 udev 规则后重新插拔：
+        <pre><code># /etc/udev/rules.d/80-harmony.rules （华为 USB vendor id 12d1）
+SUBSYSTEM=="usb", ATTR{idVendor}=="12d1", MODE="0666", GROUP="plugdev"</code></pre>
+        然后 <code>sudo udevadm control --reload-rules &amp;&amp; sudo udevadm trigger</code>。</li>
+      <li>验证：<pre><code>hdc -v
+hdc list targets</code></pre></li>
+    </ol>
+  </div>
+
+  <h2>3. 安装 ZeehoX</h2>
+  <div class="card">
+    <p>从上方 <strong>Releases</strong> 下载 <code>.hap</code>（例如 <code>zeehox.hap</code>），确认设备已连接后安装：</p>
+    <pre><code>hdc list targets            # 应列出设备序列号, 而不是 [Empty]
+hdc install zeehox.hap      # 安装, 成功会提示 install bundle successfully</code></pre>
+    <p class="muted">多设备时指定目标：<code>hdc -t &lt;序列号&gt; install zeehox.hap</code>。</p>
+    <p>卸载：</p>
+    <pre><code>hdc uninstall com.arter.zeehoo</code></pre>
+  </div>
+
+  <h2>常见问题</h2>
+  <div class="card">
+    <ul>
+      <li><strong>签名错误 / 安装被拒</strong>：<code>.hap</code> 必须已签名且设备信任该签名。侧载需使用 release 签名，或把设备加入调试签名的设备白名单；换签名的包需先卸载旧版。</li>
+      <li><strong>list targets 为 [Empty]</strong>：确认 USB 调试已开、授权框已点允许；执行 <code>hdc kill</code> 再 <code>hdc list targets</code> 重启服务；换数据线 / USB 口。</li>
+      <li><strong>版本未更新</strong>：客户端按 versionCode 判新；同号覆盖可能提示已安装，必要时先卸载再装。</li>
+    </ul>
+  </div>
+
+  <footer>
+    <span>ZeehoX · HarmonyOS · 开发者 arter · arterforyou1206@gmail.com</span><br />
+    <span>主题预览 <a href="https://zeehox.github.io/zeehox-pages/" rel="noopener">zeehox-pages</a></span>
+  </footer>
+</div>
+
+<script>
+  const tabs = document.querySelectorAll('.tabs button');
+  const panes = document.querySelectorAll('.os');
+  tabs.forEach((t) => t.addEventListener('click', () => {
+    tabs.forEach((x) => x.classList.remove('active'));
+    panes.forEach((x) => x.classList.remove('active'));
+    t.classList.add('active');
+    document.querySelector('.os.' + t.dataset.os).classList.add('active');
+  }));
+</script>
+</body>
+</html>
