@@ -86,14 +86,15 @@
   <div class="download">
     <div class="ver">
       <b>ZeehoX v0.22.1</b>
-      <span>HarmonyOS NEXT · 包名 com.arter.zeehoo</span>
+      <span>HarmonyOS NEXT · 包名 com.arter.zeehoo · 3.2 MB</span>
     </div>
-    <a class="btn" href="https://github.com/zeehox/zeehox-release/releases/latest">下载 .hap（Releases）</a>
-    <a class="btn secondary" href="https://github.com/zeehox/zeehox-release/releases">全部版本</a>
+    <a class="btn" href="./zeehox-0.22.1.hap">下载 zeehox-0.22.1.hap</a>
+    <a class="btn secondary" href="https://github.com/zeehox/zeehox-release">仓库</a>
   </div>
   <p class="note">
     鸿蒙应用正式分发走华为应用市场（AppGallery）。本页介绍的是在<strong>开发者模式</strong>设备上，用命令行工具 <code>hdc</code> 侧载安装
-    <code>.hap</code> 安装包；<code>.hap</code> 必须是已签名且设备信任的签名，否则会被系统拒绝安装。
+    <code>.hap</code> 安装包。<strong>本包为调试签名</strong>：只能装进已加入签名设备白名单的设备——需要先把你的设备 UDID
+    （<code>hdc shell bm get --udid</code>）发给开发者加入白名单（上限约 100 台），换白名单后会重新签名发新包。
   </p>
 
   <h2>1. 设备准备（手机 / 平板）</h2>
@@ -168,7 +169,7 @@ hdc install zeehox.hap      # 安装, 成功会提示 install bundle successfull
   <h2>常见问题</h2>
   <div class="card">
     <ul>
-      <li><strong>签名错误 / 安装被拒</strong>：<code>.hap</code> 必须已签名且设备信任该签名。侧载需使用 release 签名，或把设备加入调试签名的设备白名单；换签名的包需先卸载旧版。</li>
+      <li><strong>签名错误 / 安装被拒（设备不在白名单）</strong>：本包为调试签名，只有加入签名设备白名单的设备能装。取设备 UDID：<code>hdc shell bm get --udid</code>，把输出的串发给开发者，加入 AppGallery Connect 调试 profile 的设备列表（上限约 100 台）后会重新签名发新包。换签名的包需先 <code>hdc uninstall com.arter.zeehoo</code> 再装。</li>
       <li><strong>list targets 为 [Empty]</strong>：确认 USB 调试已开、授权框已点允许；执行 <code>hdc kill</code> 再 <code>hdc list targets</code> 重启服务；换数据线 / USB 口。</li>
       <li><strong>版本未更新</strong>：客户端按 versionCode 判新；同号覆盖可能提示已安装，必要时先卸载再装。</li>
     </ul>

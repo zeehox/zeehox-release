@@ -4,8 +4,9 @@ ZeehoX 是专为 **HarmonyOS NEXT** 原生打造的 ZEEHO 第三方面板（ArkT
 本仓库用于发布安装包并提供下载与安装说明。在线页面：<https://zeehox.github.io/zeehox-release/>
 
 - 包名 / bundle：`com.arter.zeehoo`
-- 当前版本：v0.22.1
-- 安装包（`.hap`）发布在 [Releases](https://github.com/zeehox/zeehox-release/releases)。
+- 当前版本：v0.22.1（约 3.2 MB）
+- 安装包：[`zeehox-0.22.1.hap`](./zeehox-0.22.1.hap)（也可从 Pages 页面下载）。
+- **本包为调试签名**：仅能安装到已加入签名设备白名单的设备。取 UDID：`hdc shell bm get --udid`，发给开发者加入白名单（上限约 100 台）后重新签名发新包。
 
 ## 安装概述（命令行侧载）
 
