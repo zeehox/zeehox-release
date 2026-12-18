@@ -86,10 +86,21 @@
   <div class="download">
     <div class="ver">
       <b>ZeehoX 投屏</b>
-      <span>v0.22.1 · HarmonyOS NEXT · 包名 com.arter.zeehox.cast · 2.6 MB · 调试签名</span>
+      <span>v1.0.0 · HarmonyOS NEXT · 包名 com.arter.zeehox.cast · 2.6 MB · 调试签名</span>
     </div>
-    <a class="btn" href="./zeehox-cast-0.22.1.hap" download>下载 zeehox-cast-0.22.1.hap</a>
+    <a class="btn" href="./zeehox-cast-1.0.0.hap" download>下载 zeehox-cast-1.0.0.hap</a>
     <a class="btn secondary" href="https://github.com/zeehox/zeehox-release">仓库</a>
+  </div>
+  <div class="note" style="border-color:#7a5a1e;background:#2a2112;color:#f1e3c4">
+    <strong style="color:#ffb547;font-size:15px">重要：鸿蒙调试安装必须先登记设备，开发者重新发包后才能安装</strong><br />
+    本安装包是华为开发者调试签名，只能装在签名时已登记 UDID 的手机上。安装顺序：
+    <ol style="margin:8px 0 6px;padding-left:22px">
+      <li>手机打开开发者模式和 USB 调试，查出本机 UDID（<code>hdc shell bm get --udid</code>）；</li>
+      <li>把 UDID 私信发给开发者（抖音 ID <code>79107510411</code>，或邮件 arterforyou1206@gmail.com）；</li>
+      <li>开发者把你的 UDID 加入白名单，<strong>重新签名并重新发包</strong>；</li>
+      <li>等开发者通知后，下载<strong>重新发布后的新包</strong>再安装。</li>
+    </ol>
+    在第 3 步完成之前下载的安装包，<strong>无论版本号是否相同都装不上</strong>（会提示签名或设备校验失败），这是鸿蒙调试签名的限制，不是安装方法的问题。
   </div>
   <p class="note">
     鸿蒙应用正式分发走华为应用市场（AppGallery）。本页介绍的是在<strong>开发者模式</strong>设备上，用命令行工具 <code>hdc</code> 侧载安装
@@ -164,11 +175,11 @@ hdc list targets</code></pre></li>
 
   <h2>3. 安装 ZeehoX 投屏</h2>
   <div class="card">
-    <p>从上方下载 <code>zeehox-cast-0.22.1.hap</code>，手机保持解锁并已连接，然后安装：</p>
-    <p class="muted">SHA-256：<code style="word-break:break-all">cc11b46965559cadf8e40e300f40f448e2a0c6c490fd1f9282b54a0cef538cfd</code></p>
+    <p>从上方下载 <code>zeehox-cast-1.0.0.hap</code>，手机保持解锁并已连接，然后安装：</p>
+    <p class="muted">SHA-256：<code style="word-break:break-all">8caf4ee391a87a0f9d173df57516232e29062dd1730e64c7c6dd6e74409dcbef</code></p>
     <pre><code>hdc list targets            # 应列出设备序列号, 而不是 [Empty]
-hdc install -r zeehox-cast-0.22.1.hap   # 安装, 成功会提示 install bundle successfully</code></pre>
-    <p class="muted">多设备时指定目标：<code>hdc -t &lt;序列号&gt; install -r zeehox-cast-0.22.1.hap</code>。</p>
+hdc install -r zeehox-cast-1.0.0.hap   # 安装, 成功会提示 install bundle successfully</code></pre>
+    <p class="muted">多设备时指定目标：<code>hdc -t &lt;序列号&gt; install -r zeehox-cast-1.0.0.hap</code>。</p>
     <p>卸载：</p>
     <pre><code>hdc uninstall com.arter.zeehox.cast</code></pre>
   </div>

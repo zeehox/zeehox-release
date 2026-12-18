@@ -4,7 +4,7 @@
 
 ## 0. 版本号
 
-- 版本源在 App 工程 `AppScope/app.json5` 的 `versionName` / `versionCode`。
+- 版本源在 `harmony-cast-only` 分支 `harmony-shell/AppScope/app.json5` 的 `versionName` / `versionCode`，投屏版单独维护，不跟随 Android / iOS 共用版本（1.0.0 / 67 起）。
 - 客户端按 `versionCode` 判新：**每次发布都要升 `versionCode`**，同号会被当成同一版本。
 - 本仓库的 tag 用 `v<versionName>`，例如 `v0.22.1`。
 
