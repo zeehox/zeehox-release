@@ -113,6 +113,7 @@
   <p class="note">v1.0.1 更新：「连接日志」可导出为 zip 发给开发者；搜不到仪表时按实际情况提示原因（位置信息、附近无设备、名称格式不认识等），并放宽仪表名称识别。</p>
   <div class="tabs" id="method-tabs">
     <button type="button" data-method="signed" class="active">开发者已签名包</button>
+    <button type="button" data-method="hokit">手机上用 hokit</button>
     <button type="button" data-method="team">团队成员自行签名</button>
     <button type="button" data-method="own">自己的包名</button>
   </div>
@@ -126,6 +127,15 @@
       <pre><code>hdc shell bm get --udid
 hdc install -r zeehox-cast-1.0.1.hap</code></pre>
       <p class="muted">重新发布前下载的已签名包装不上。卸载：<code>hdc uninstall com.arter.zeehox.cast</code>。</p>
+    </div>
+  </section>
+
+  <section class="method" data-method="hokit" id="hokit">
+    <div class="card">
+      <h3>手机上用 hokit</h3>
+      <p>适合没有电脑的人。在手机浏览器里下载 <a href="./zeehox-cast-1.0.1-unsigned.hap">zeehox-cast-1.0.1-unsigned.hap</a>，手机打开开发者模式，再用 hokit 登录你自己的华为账号，选中这个文件签名并安装。不用把 UDID 发给开发者。</p>
+      <p>只用未签名包，已签名包重新签名也装不上。包名 <code>com.arter.zeehox.cast</code> 已登记在开发者账号下，hokit 若提示包名被占用并改用别的包名，装上后能否打开还没验证过。</p>
+      <p class="muted">完整步骤：<a href="https://zeehox.github.io/zeehox-pages/install.html#hokit">安装说明 · 手机上用 hokit</a>。</p>
     </div>
   </section>
 
@@ -239,7 +249,7 @@ hdc list targets</code></pre></li>
   const methodButtons = document.querySelectorAll('#method-tabs button');
   const methodPanes = document.querySelectorAll('.method');
   function showMethod(name) {
-    const known = ['signed', 'team', 'own'];
+    const known = ['signed', 'hokit', 'team', 'own'];
     const method = known.includes(name) ? name : 'signed';
     methodButtons.forEach((btn) => btn.classList.toggle('active', btn.dataset.method === method));
     methodPanes.forEach((pane) => pane.classList.toggle('active', pane.dataset.method === method));
