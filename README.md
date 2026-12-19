@@ -6,13 +6,13 @@
 在线页面：<https://zeehox.github.io/zeehox-release/>
 
 - 应用：「ZeehoX 投屏」，包名 / bundle：`com.arter.zeehox.cast`
-- 当前版本：v1.0.0（`versionCode` 67）
+- 当前版本：v1.0.1（`versionCode` 68）
 - **已签名包**（开发者调试签名，只能装在已登记 UDID 的手机上）：
-  [`zeehox-cast-1.0.0.hap`](./zeehox-cast-1.0.0.hap)，约 2.6 MB，
-  SHA-256 `d8b3ca4580633b499ee2567a6db33812330d54ad7f96f93280975fd0349f2380`
+  [`zeehox-cast-1.0.1.hap`](./zeehox-cast-1.0.1.hap)，约 2.6 MB，
+  SHA-256 `b3a42a6b7953484a1a1baa0b4c825b9d6823aec8db0ef32c07e59fe2a2a27253`
 - **未签名包**（不能直接安装，给能自行签名的人）：
-  [`zeehox-cast-1.0.0-unsigned.hap`](./zeehox-cast-1.0.0-unsigned.hap)，约 2.5 MB，
-  SHA-256 `57ad08077ddb6770014783dc9aabda547980a08564c06a4c97222ddf34c8f5a6`
+  [`zeehox-cast-1.0.1-unsigned.hap`](./zeehox-cast-1.0.1-unsigned.hap)，约 2.5 MB，
+  SHA-256 `c4122da7b4e6cafc61fc9130a6da69430e8b8f319000c7a1b1714d1d29402dd4`
 
 两个包内容相同，下载时按文件名区分。未签名包用 `hdc install` 会失败，需要先自行签名。
 
@@ -34,7 +34,7 @@
 
 ### 团队成员自行签名
 
-未签名包：<https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.0-unsigned.hap>
+未签名包：<https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.1-unsigned.hap>
 
 自行签名需要同时具备：
 
@@ -54,8 +54,8 @@ export CERT=./my.cer
 export PROFILE=./my.p7b
 export KEYSTORE_PWD='你的密钥库密码'
 export KEY_PWD='你的密钥密码'
-./sign-self.sh zeehox-cast-1.0.0-unsigned.hap zeehox-cast-1.0.0-selfsigned.hap
-hdc install -r zeehox-cast-1.0.0-selfsigned.hap
+./sign-self.sh zeehox-cast-1.0.1-unsigned.hap zeehox-cast-1.0.1-selfsigned.hap
+hdc install -r zeehox-cast-1.0.1-selfsigned.hap
 ```
 
 `.cer` 需要是证书链。如果签名工具提示 Profile 证书必须是证书链，请改用下载调试证书时得到的完整链文件。
@@ -85,13 +85,14 @@ hdc install -r zeehox-cast-1.0.0-selfsigned.hap
 ### 3. 安装 / 卸载
 ```bash
 hdc list targets                              # 确认设备已连接
-hdc install -r zeehox-cast-1.0.0.hap          # 安装已签名包，或你自己签好的包
+hdc install -r zeehox-cast-1.0.1.hap          # 安装已签名包，或你自己签好的包
 hdc uninstall com.arter.zeehox.cast           # 卸载
 ```
-多设备用 `hdc -t <序列号> install -r zeehox-cast-1.0.0.hap`。
+多设备用 `hdc -t <序列号> install -r zeehox-cast-1.0.1.hap`。
 
 完整图文见在线页面：<https://zeehox.github.io/zeehox-release/>
 安装教程：<https://zeehox.github.io/zeehox-pages/install.html>
+连接方式与排查（含导出日志）：<https://zeehox.github.io/zeehox-pages/help.html>
 
 开发者 arter · arterforyou1206@gmail.com
 
