@@ -89,28 +89,28 @@
   <div class="download">
     <div class="ver">
       <b>已签名包</b>
-      <span>v1.0.1 · 调试签名 · 约 2.6 MB · 只能装在已登记 UDID 的手机上</span>
+      <span>v1.0.2 · 调试签名 · 约 2.6 MB · 只能装在已登记 UDID 的手机上</span>
     </div>
-    <a class="btn" href="./zeehox-cast-1.0.1.hap" download>下载已签名包</a>
+    <a class="btn" href="./zeehox-cast-1.0.2.hap" download>下载已签名包</a>
   </div>
-  <p class="note">已签名包文件：<code>zeehox-cast-1.0.1.hap</code><br />
-    SHA-256：<code style="word-break:break-all">b3a42a6b7953484a1a1baa0b4c825b9d6823aec8db0ef32c07e59fe2a2a27253</code></p>
+  <p class="note">已签名包文件：<code>zeehox-cast-1.0.2.hap</code><br />
+    SHA-256：<code style="word-break:break-all">7076338aab43b5b676835c9aff46ccf8d1b9fe764f34fb545b9bc4401a47ae28</code></p>
   <div class="download">
     <div class="ver">
       <b>未签名包</b>
-      <span>v1.0.1 · 不能直接安装 · 约 2.5 MB · 供自行签名</span>
+      <span>v1.0.2 · 不能直接安装 · 约 2.6 MB · 供自行签名</span>
     </div>
-    <a class="btn secondary" href="./zeehox-cast-1.0.1-unsigned.hap" download>下载未签名包</a>
+    <a class="btn secondary" href="./zeehox-cast-1.0.2-unsigned.hap" download>下载未签名包</a>
     <a class="btn secondary" href="https://github.com/zeehox/zeehox-release">仓库</a>
   </div>
-  <p class="note">未签名包文件：<code>zeehox-cast-1.0.1-unsigned.hap</code><br />
-    SHA-256：<code style="word-break:break-all">c4122da7b4e6cafc61fc9130a6da69430e8b8f319000c7a1b1714d1d29402dd4</code><br />
+  <p class="note">未签名包文件：<code>zeehox-cast-1.0.2-unsigned.hap</code><br />
+    SHA-256：<code style="word-break:break-all">9c0db0f9ffdae145b8b391bc2200bd0851c909d0ac2e257bcb171157902289fb</code><br />
     直接链接：
-    <a href="./zeehox-cast-1.0.1.hap">已签名包</a>
+    <a href="./zeehox-cast-1.0.2.hap">已签名包</a>
     ·
-    <a href="./zeehox-cast-1.0.1-unsigned.hap">未签名包</a></p>
+    <a href="./zeehox-cast-1.0.2-unsigned.hap">未签名包</a></p>
   <p class="note">两个安装包分开下载。先在下面选择安装方式，每一种只按当前标签操作。图文步骤：<a href="https://zeehox.github.io/zeehox-pages/install.html">安装 ZeehoX 投屏</a>。装好后怎么连仪表、搜不到仪表怎么办：<a href="https://zeehox.github.io/zeehox-pages/help.html">连接方式与排查</a>。</p>
-  <p class="note">v1.0.1 更新：「连接日志」可导出为 zip 发给开发者；搜不到仪表时按实际情况提示原因（位置信息、附近无设备、名称格式不认识等），并放宽仪表名称识别。</p>
+  <p class="note">v1.0.2 更新：投屏日志保存在手机本地，保留最近 7 天，导出的 zip 里包含这几天的日志，事后也能排查。v1.0.1：「连接日志」可导出为 zip；搜不到仪表时按实际情况提示原因，并放宽仪表名称识别。</p>
   <div class="tabs" id="method-tabs">
     <button type="button" data-method="signed" class="active">开发者已签名包</button>
     <button type="button" data-method="hokit">手机上用 hokit</button>
@@ -123,9 +123,9 @@
   <section class="method active" data-method="signed" id="signed">
     <div class="card">
       <h3>开发者已签名包</h3>
-      <p>适合大多数人。查出 UDID 后私信开发者：抖音 ID <code>79107510411</code>，或邮件 arterforyou1206@gmail.com。等开发者重新发布后，下载 <code>zeehox-cast-1.0.1.hap</code> 再安装。</p>
+      <p>适合大多数人。查出 UDID 后私信开发者：抖音 ID <code>79107510411</code>，或邮件 arterforyou1206@gmail.com。等开发者重新发布后，下载 <code>zeehox-cast-1.0.2.hap</code> 再安装。</p>
       <pre><code>hdc shell bm get --udid
-hdc install -r zeehox-cast-1.0.1.hap</code></pre>
+hdc install -r zeehox-cast-1.0.2.hap</code></pre>
       <p class="muted">重新发布前下载的已签名包装不上。卸载：<code>hdc uninstall com.arter.zeehox.cast</code>。</p>
     </div>
   </section>
@@ -133,7 +133,7 @@ hdc install -r zeehox-cast-1.0.1.hap</code></pre>
   <section class="method" data-method="hokit" id="hokit">
     <div class="card">
       <h3>手机上用 hokit</h3>
-      <p>适合没有电脑的人。在手机浏览器里下载 <a href="./zeehox-cast-1.0.1-unsigned.hap">zeehox-cast-1.0.1-unsigned.hap</a>，手机打开开发者模式，再用 hokit 登录你自己的华为账号，选中这个文件签名并安装。不用把 UDID 发给开发者。</p>
+      <p>适合没有电脑的人。在手机浏览器里下载 <a href="./zeehox-cast-1.0.2-unsigned.hap">zeehox-cast-1.0.2-unsigned.hap</a>，手机打开开发者模式，再用 hokit 登录你自己的华为账号，选中这个文件签名并安装。不用把 UDID 发给开发者。</p>
       <p>只用未签名包，已签名包重新签名也装不上。包名 <code>com.arter.zeehox.cast</code> 已登记在开发者账号下，hokit 若提示包名被占用并改用别的包名，装上后能否打开还没验证过。</p>
       <p class="muted">完整步骤：<a href="https://zeehox.github.io/zeehox-pages/install.html#hokit">安装说明 · 手机上用 hokit</a>。</p>
     </div>
@@ -142,7 +142,7 @@ hdc install -r zeehox-cast-1.0.1.hap</code></pre>
   <section class="method" data-method="team" id="team">
     <div class="card">
       <h3>团队成员自行签名</h3>
-      <p>只适合已加入本应用 AppGallery Connect 团队、并且能为 <code>com.arter.zeehox.cast</code> 申请调试 Profile 的人。下载 <a href="./zeehox-cast-1.0.1-unsigned.hap">zeehox-cast-1.0.1-unsigned.hap</a>，它不能直接安装。</p>
+      <p>只适合已加入本应用 AppGallery Connect 团队、并且能为 <code>com.arter.zeehox.cast</code> 申请调试 Profile 的人。下载 <a href="./zeehox-cast-1.0.2-unsigned.hap">zeehox-cast-1.0.2-unsigned.hap</a>，它不能直接安装。</p>
       <p>Profile 的包名必须是 <code>com.arter.zeehox.cast</code>，并包含本机 UDID。其他人自己的华为账号通常申请不到这个包名的 Profile。</p>
       <pre><code>export HAP_SIGN_TOOL="$HOME/command-line-tools/sdk/default/openharmony/toolchains/lib/hap-sign-tool.jar"
 export KEYSTORE=./my.p12
@@ -151,8 +151,8 @@ export CERT=./my.cer
 export PROFILE=./my.p7b
 export KEYSTORE_PWD='你的密钥库密码'
 export KEY_PWD='你的密钥密码'
-./sign-self.sh zeehox-cast-1.0.1-unsigned.hap zeehox-cast-1.0.1-selfsigned.hap
-hdc install -r zeehox-cast-1.0.1-selfsigned.hap</code></pre>
+./sign-self.sh zeehox-cast-1.0.2-unsigned.hap zeehox-cast-1.0.2-selfsigned.hap
+hdc install -r zeehox-cast-1.0.2-selfsigned.hap</code></pre>
       <p class="muted">脚本见 <a href="./sign-self.sh">sign-self.sh</a>。<code>.cer</code> 需要是证书链。</p>
     </div>
   </section>
