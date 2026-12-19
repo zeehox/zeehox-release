@@ -1,28 +1,70 @@
 # ZeehoX Release
 
 「ZeehoX 投屏」是 **HarmonyOS NEXT** 应用，把手机画面投到 ZEEHO 仪表，不需要登录。
-本仓库用于发布安装包并提供下载与安装说明。
+本仓库发布安装包，并提供下载与安装说明。
 
-> **重要：鸿蒙调试安装必须先登记设备，开发者重新发包后才能安装。**
-> 安装包是华为开发者调试签名，只能装在签名时已登记 UDID 的手机上：
->
-> 1. 手机打开开发者模式和 USB 调试，用 `hdc shell bm get --udid` 查出 UDID；
-> 2. 把 UDID 私信发给开发者（抖音 ID `79107510411`，或邮件）；
-> 3. 开发者把你的 UDID 加入白名单，**重新签名并重新发包**；
-> 4. 下载**重新发布后的新包**再安装。
->
-> 第 3 步完成之前下载的包，无论版本号是否相同都装不上（提示签名或设备校验失败）。
 在线页面：<https://zeehox.github.io/zeehox-release/>
 
 - 应用：「ZeehoX 投屏」，包名 / bundle：`com.arter.zeehox.cast`
-- 当前版本：v1.0.0（约 2.6 MB）
-- 安装包：[`zeehox-cast-1.0.0.hap`](./zeehox-cast-1.0.0.hap)（也可从 Pages 页面下载），SHA-256 `8caf4ee391a87a0f9d173df57516232e29062dd1730e64c7c6dd6e74409dcbef`。只提供已签名的包，不提供未签名包。
-- **本包为调试签名**：仅能安装到已加入签名设备白名单的设备。取 UDID：`hdc shell bm get --udid`，私信开发者（抖音 ID 79107510411，或邮件）加入白名单，之后下载更新后的签名包。
+- 当前版本：v1.0.0（`versionCode` 67）
+- **已签名包**（开发者调试签名，只能装在已登记 UDID 的手机上）：
+  [`zeehox-cast-1.0.0.hap`](./zeehox-cast-1.0.0.hap)，约 2.6 MB，
+  SHA-256 `d8b3ca4580633b499ee2567a6db33812330d54ad7f96f93280975fd0349f2380`
+- **未签名包**（不能直接安装，给能自行签名的人）：
+  [`zeehox-cast-1.0.0-unsigned.hap`](./zeehox-cast-1.0.0-unsigned.hap)，约 2.5 MB，
+  SHA-256 `57ad08077ddb6770014783dc9aabda547980a08564c06a4c97222ddf34c8f5a6`
+
+两个包内容相同，下载时按文件名区分。未签名包用 `hdc install` 会失败，需要先自行签名。
+
+## 两种安装方式
+
+### 1. 下载已签名包
+
+华为调试签名只能装在签名时已登记 UDID 的手机上：
+
+1. 手机打开开发者模式和 USB 调试，用 `hdc shell bm get --udid` 查出 UDID；
+2. 把 UDID 私信发给开发者（抖音 ID `79107510411`，或邮件）；
+3. 开发者把你的 UDID 加入白名单，**重新签名并重新发布已签名包**；
+4. 下载**重新发布后的已签名包**再安装。
+
+第 3 步完成之前下载的已签名包，无论版本号是否相同都装不上（提示签名或设备校验失败）。
+未签名包不受这次重新发布影响，但它本身不能安装。
+
+### 2. 下载未签名包，自行签名
+
+未签名包：<https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.0-unsigned.hap>
+
+自行签名需要同时具备：
+
+- 调试证书链 `.cer`、私钥库 `.p12` 和密钥别名；
+- 调试 Profile `.p7b`，包名必须是 `com.arter.zeehox.cast`，设备列表必须包含这台手机的 UDID；
+- Command Line Tools 里的 `hap-sign-tool.jar`。
+
+`com.arter.zeehox.cast` 已登记在本开发者的应用下。其他人自己的华为账号通常申请不到同一包名的调试 Profile。这时可以：
+
+1. 加入本应用所在的 AppGallery Connect 团队后，用自己的调试证书申请包含本机 UDID 的 Profile，再签名这份未签名包。以后只更新自己的 Profile 并重签，不必等开发者重新发包。
+2. 从源码 [harmony-cast-only](https://github.com/zeehox/zeehox/tree/harmony-cast-only) 改成你自己的包名后重新构建，再用你自己账号下的应用签名。只改未签名包里的配置文件不够，编译后的 `ets/modules.abc` 里也写着包名。
+
+签名示例（密码放在环境变量里，不要写进仓库）：
+
+```bash
+export HAP_SIGN_TOOL="$HOME/command-line-tools/sdk/default/openharmony/toolchains/lib/hap-sign-tool.jar"
+export KEYSTORE=./my.p12
+export ALIAS=debugKey
+export CERT=./my.cer
+export PROFILE=./my.p7b
+export KEYSTORE_PWD='你的密钥库密码'
+export KEY_PWD='你的密钥密码'
+./sign-self.sh zeehox-cast-1.0.0-unsigned.hap zeehox-cast-1.0.0-selfsigned.hap
+hdc install -r zeehox-cast-1.0.0-selfsigned.hap
+```
+
+`.cer` 需要是证书链。如果签名工具提示 Profile 证书必须是证书链，请改用下载调试证书时得到的完整链文件。
 
 ## 安装概述（命令行侧载）
 
-鸿蒙应用正式分发走华为应用市场（AppGallery）。在**开发者模式**设备上，可用命令行工具 `hdc` 侧载安装 `.hap`。
-`.hap` 必须是已签名且设备信任的签名，否则系统会拒绝安装。
+鸿蒙应用正式分发走华为应用市场（AppGallery）。在**开发者模式**设备上，可用命令行工具 `hdc` 侧载安装已签名的 `.hap`。
+未签名包会被系统拒绝。
 
 ### 1. 设备准备
 1. 开发者模式：设置 → 关于本机 → 连续点击「软件版本」约 7 次，输入锁屏密码。
@@ -39,13 +81,14 @@
 
 ### 3. 安装 / 卸载
 ```bash
-hdc list targets            # 确认设备已连接
-hdc install zeehox.hap      # 安装
-hdc uninstall com.arter.zeehox.cast   # 卸载
+hdc list targets                              # 确认设备已连接
+hdc install -r zeehox-cast-1.0.0.hap          # 安装已签名包，或你自己签好的包
+hdc uninstall com.arter.zeehox.cast           # 卸载
 ```
-多设备用 `hdc -t <序列号> install zeehox.hap`。
+多设备用 `hdc -t <序列号> install -r zeehox-cast-1.0.0.hap`。
 
 完整图文见在线页面：<https://zeehox.github.io/zeehox-release/>
+安装教程：<https://zeehox.github.io/zeehox-pages/install.html>
 
 开发者 arter · arterforyou1206@gmail.com
 

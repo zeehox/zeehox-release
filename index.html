@@ -85,29 +85,39 @@
 
   <div class="download">
     <div class="ver">
-      <b>ZeehoX 投屏</b>
-      <span>v1.0.0 · HarmonyOS NEXT · 包名 com.arter.zeehox.cast · 2.6 MB · 调试签名</span>
+      <b>已签名包</b>
+      <span>v1.0.0 · 调试签名 · 约 2.6 MB · 只能装在已登记 UDID 的手机上</span>
     </div>
-    <a class="btn" href="./zeehox-cast-1.0.0.hap" download>下载 zeehox-cast-1.0.0.hap</a>
+    <a class="btn" href="./zeehox-cast-1.0.0.hap" download>下载已签名包</a>
+  </div>
+  <p class="note">已签名包文件：<code>zeehox-cast-1.0.0.hap</code><br />
+    SHA-256：<code style="word-break:break-all">d8b3ca4580633b499ee2567a6db33812330d54ad7f96f93280975fd0349f2380</code></p>
+  <div class="download">
+    <div class="ver">
+      <b>未签名包</b>
+      <span>v1.0.0 · 不能直接安装 · 约 2.5 MB · 供自行签名</span>
+    </div>
+    <a class="btn secondary" href="./zeehox-cast-1.0.0-unsigned.hap" download>下载未签名包</a>
     <a class="btn secondary" href="https://github.com/zeehox/zeehox-release">仓库</a>
   </div>
+  <p class="note">未签名包文件：<code>zeehox-cast-1.0.0-unsigned.hap</code><br />
+    SHA-256：<code style="word-break:break-all">57ad08077ddb6770014783dc9aabda547980a08564c06a4c97222ddf34c8f5a6</code><br />
+    直接链接：
+    <a href="./zeehox-cast-1.0.0.hap">已签名包</a>
+    ·
+    <a href="./zeehox-cast-1.0.0-unsigned.hap">未签名包</a></p>
   <div class="note" style="border-color:#7a5a1e;background:#2a2112;color:#f1e3c4">
-    <strong style="color:#ffb547;font-size:15px">重要：鸿蒙调试安装必须先登记设备，开发者重新发包后才能安装</strong><br />
-    本安装包是华为开发者调试签名，只能装在签名时已登记 UDID 的手机上。安装顺序：
+    <strong style="color:#ffb547;font-size:15px">两个安装包请分开下载</strong><br />
+    <strong>已签名包</strong>是华为开发者调试签名，只能装在签名时已登记 UDID 的手机上。安装顺序：
     <ol style="margin:8px 0 6px;padding-left:22px">
       <li>手机打开开发者模式和 USB 调试，查出本机 UDID（<code>hdc shell bm get --udid</code>）；</li>
       <li>把 UDID 私信发给开发者（抖音 ID <code>79107510411</code>，或邮件 arterforyou1206@gmail.com）；</li>
-      <li>开发者把你的 UDID 加入白名单，<strong>重新签名并重新发包</strong>；</li>
-      <li>等开发者通知后，下载<strong>重新发布后的新包</strong>再安装。</li>
+      <li>开发者把你的 UDID 加入白名单，<strong>重新签名并重新发布已签名包</strong>；</li>
+      <li>等开发者通知后，下载<strong>重新发布后的已签名包</strong>再安装。</li>
     </ol>
-    在第 3 步完成之前下载的安装包，<strong>无论版本号是否相同都装不上</strong>（会提示签名或设备校验失败），这是鸿蒙调试签名的限制，不是安装方法的问题。
+    在第 3 步完成之前下载的已签名包，<strong>无论版本号是否相同都装不上</strong>（会提示签名或设备校验失败）。<br />
+    <strong>未签名包不能安装</strong>。需要你用包名为 <code>com.arter.zeehox.cast</code>、且包含本机 UDID 的调试 Profile 自行签名后，再安装签好的包。说明见下方「自行签名」。
   </div>
-  <p class="note">
-    鸿蒙应用正式分发走华为应用市场（AppGallery）。本页介绍的是在<strong>开发者模式</strong>设备上，用命令行工具 <code>hdc</code> 侧载安装
-    <code>.hap</code> 安装包。<strong>本包为调试签名</strong>：只能装进已加入签名设备白名单的设备——需要先把你的设备 UDID
-    （<code>hdc shell bm get --udid</code>）私信开发者加入白名单，加入后会重新签名并在本页更新安装包。
-    只提供已签名的安装包，不提供未签名包。
-  </p>
   <p class="note">
     <strong>需要签名请联系开发者：</strong>抖音 ID <code>79107510411</code>（私信），或邮件 arterforyou1206@gmail.com。
     发送 UDID 与手机型号，注明「ZeehoX 投屏」；UDID 属于设备标识，请不要公开贴出。
@@ -176,7 +186,8 @@ hdc list targets</code></pre></li>
   <h2>3. 安装 ZeehoX 投屏</h2>
   <div class="card">
     <p>从上方下载 <code>zeehox-cast-1.0.0.hap</code>，手机保持解锁并已连接，然后安装：</p>
-    <p class="muted">SHA-256：<code style="word-break:break-all">8caf4ee391a87a0f9d173df57516232e29062dd1730e64c7c6dd6e74409dcbef</code></p>
+    <p class="muted">已签名包 SHA-256：<code style="word-break:break-all">d8b3ca4580633b499ee2567a6db33812330d54ad7f96f93280975fd0349f2380</code></p>
+    <p class="muted">若你下载的是未签名包，先按下面「自行签名」签好，再安装签好的文件，不要直接安装 <code>zeehox-cast-1.0.0-unsigned.hap</code>。</p>
     <pre><code>hdc list targets            # 应列出设备序列号, 而不是 [Empty]
 hdc install -r zeehox-cast-1.0.0.hap   # 安装, 成功会提示 install bundle successfully</code></pre>
     <p class="muted">多设备时指定目标：<code>hdc -t &lt;序列号&gt; install -r zeehox-cast-1.0.0.hap</code>。</p>
@@ -184,10 +195,29 @@ hdc install -r zeehox-cast-1.0.0.hap   # 安装, 成功会提示 install bundle 
     <pre><code>hdc uninstall com.arter.zeehox.cast</code></pre>
   </div>
 
+
+  <h2>自行签名未签名包</h2>
+  <div class="card">
+    <p>下载 <a href="./zeehox-cast-1.0.0-unsigned.hap">zeehox-cast-1.0.0-unsigned.hap</a>。这个文件不能直接安装。</p>
+    <p>自行签名需要调试证书链 <code>.cer</code>、私钥库 <code>.p12</code>、密钥别名，以及包名为 <code>com.arter.zeehox.cast</code>、设备列表包含本机 UDID 的调试 Profile <code>.p7b</code>。</p>
+    <p><code>com.arter.zeehox.cast</code> 已登记在本开发者的应用下。其他人自己的华为账号通常申请不到同一包名的调试 Profile。可以加入本应用所在的 AppGallery Connect 团队后，用自己的调试证书申请包含本机 UDID 的 Profile；也可以从源码 <a href="https://github.com/zeehox/zeehox/tree/harmony-cast-only">harmony-cast-only</a> 改成自己的包名后重新构建，再用自己账号下的应用签名。只改未签名包里的配置文件不够，编译后的字节码里也写着包名。</p>
+    <p>仓库里的 <a href="./sign-self.sh">sign-self.sh</a> 会调用 <code>hap-sign-tool.jar</code>。密码放在环境变量里：</p>
+    <pre><code>export HAP_SIGN_TOOL="$HOME/command-line-tools/sdk/default/openharmony/toolchains/lib/hap-sign-tool.jar"
+export KEYSTORE=./my.p12
+export ALIAS=debugKey
+export CERT=./my.cer
+export PROFILE=./my.p7b
+export KEYSTORE_PWD='你的密钥库密码'
+export KEY_PWD='你的密钥密码'
+./sign-self.sh zeehox-cast-1.0.0-unsigned.hap zeehox-cast-1.0.0-selfsigned.hap
+hdc install -r zeehox-cast-1.0.0-selfsigned.hap</code></pre>
+    <p class="muted"><code>.cer</code> 需要是证书链。签名成功后只安装签好的包。</p>
+  </div>
+
   <h2>常见问题</h2>
   <div class="card">
     <ul>
-      <li><strong>签名错误 / 安装被拒（设备不在白名单）</strong>：本包为调试签名，只有加入签名设备白名单的设备能装。取设备 UDID：<code>hdc shell bm get --udid</code>，私信开发者（抖音 ID 79107510411）加入白名单，之后回到本页下载更新后的签名包。换签名的包需先 <code>hdc uninstall com.arter.zeehox.cast</code> 再装。</li>
+      <li><strong>签名错误 / 安装被拒</strong>：若装的是已签名包，这台手机还不在白名单，或下载的是加入白名单之前的旧包。取 UDID 后联系开发者，再下载更新后的已签名包。若装的是未签名包，系统会拒绝；先自行签名。换了另一套签名时，先 <code>hdc uninstall com.arter.zeehox.cast</code> 再装。</li>
       <li><strong>list targets 为 [Empty]</strong>：确认 USB 调试已开、授权框已点允许；执行 <code>hdc kill</code> 再 <code>hdc list targets</code> 重启服务；换数据线 / USB 口。</li>
       <li><strong>版本未更新</strong>：客户端按 versionCode 判新；同号覆盖可能提示已安装，必要时先卸载再装。</li>
     </ul>
