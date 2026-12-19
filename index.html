@@ -63,6 +63,9 @@
   .tabs button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
   .os { display: none; }
   .os.active { display: block; }
+  .method { display: none; }
+  .method.active { display: block; }
+  .method h2 { margin-top: 18px; }
   .card {
     background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
     padding: 2px 18px 14px; margin-top: 12px;
@@ -106,25 +109,52 @@
     <a href="./zeehox-cast-1.0.0.hap">已签名包</a>
     ·
     <a href="./zeehox-cast-1.0.0-unsigned.hap">未签名包</a></p>
-  <div class="note" style="border-color:#7a5a1e;background:#2a2112;color:#f1e3c4">
-    <strong style="color:#ffb547;font-size:15px">两个安装包请分开下载</strong><br />
-    <strong>已签名包</strong>是华为开发者调试签名，只能装在签名时已登记 UDID 的手机上。安装顺序：
-    <ol style="margin:8px 0 6px;padding-left:22px">
-      <li>手机打开开发者模式和 USB 调试，查出本机 UDID（<code>hdc shell bm get --udid</code>）；</li>
-      <li>把 UDID 私信发给开发者（抖音 ID <code>79107510411</code>，或邮件 arterforyou1206@gmail.com）；</li>
-      <li>开发者把你的 UDID 加入白名单，<strong>重新签名并重新发布已签名包</strong>；</li>
-      <li>等开发者通知后，下载<strong>重新发布后的已签名包</strong>再安装。</li>
-    </ol>
-    在第 3 步完成之前下载的已签名包，<strong>无论版本号是否相同都装不上</strong>（会提示签名或设备校验失败）。<br />
-    <strong>未签名包不能安装</strong>。需要你用包名为 <code>com.arter.zeehox.cast</code>、且包含本机 UDID 的调试 Profile 自行签名后，再安装签好的包。说明见下方「自行签名」。
+  <p class="note">两个安装包分开下载。先在下面选择安装方式，每一种只按当前标签操作。图文步骤：<a href="https://zeehox.github.io/zeehox-pages/install.html">安装 ZeehoX 投屏</a>。</p>
+  <div class="tabs" id="method-tabs">
+    <button type="button" data-method="signed" class="active">开发者已签名包</button>
+    <button type="button" data-method="team">团队成员自行签名</button>
+    <button type="button" data-method="own">自己的包名</button>
   </div>
-  <p class="note">
-    <strong>需要签名请联系开发者：</strong>抖音 ID <code>79107510411</code>（私信），或邮件 arterforyou1206@gmail.com。
-    发送 UDID 与手机型号，注明「ZeehoX 投屏」；UDID 属于设备标识，请不要公开贴出。
-    详细图文教程（含开发者模式、WorkBuddy 代装）：<a href="https://zeehox.github.io/zeehox-pages/install.html">安装 ZeehoX 投屏</a>。
-  </p>
 
-  <h2>1. 设备准备（手机 / 平板）</h2>
+  <h2>按安装方式继续</h2>
+
+  <section class="method active" data-method="signed" id="signed">
+    <div class="card">
+      <h3>开发者已签名包</h3>
+      <p>适合大多数人。查出 UDID 后私信开发者：抖音 ID <code>79107510411</code>，或邮件 arterforyou1206@gmail.com。等开发者重新发布后，下载 <code>zeehox-cast-1.0.0.hap</code> 再安装。</p>
+      <pre><code>hdc shell bm get --udid
+hdc install -r zeehox-cast-1.0.0.hap</code></pre>
+      <p class="muted">重新发布前下载的已签名包装不上。卸载：<code>hdc uninstall com.arter.zeehox.cast</code>。</p>
+    </div>
+  </section>
+
+  <section class="method" data-method="team" id="team">
+    <div class="card">
+      <h3>团队成员自行签名</h3>
+      <p>只适合已加入本应用 AppGallery Connect 团队、并且能为 <code>com.arter.zeehox.cast</code> 申请调试 Profile 的人。下载 <a href="./zeehox-cast-1.0.0-unsigned.hap">zeehox-cast-1.0.0-unsigned.hap</a>，它不能直接安装。</p>
+      <p>Profile 的包名必须是 <code>com.arter.zeehox.cast</code>，并包含本机 UDID。其他人自己的华为账号通常申请不到这个包名的 Profile。</p>
+      <pre><code>export HAP_SIGN_TOOL="$HOME/command-line-tools/sdk/default/openharmony/toolchains/lib/hap-sign-tool.jar"
+export KEYSTORE=./my.p12
+export ALIAS=debugKey
+export CERT=./my.cer
+export PROFILE=./my.p7b
+export KEYSTORE_PWD='你的密钥库密码'
+export KEY_PWD='你的密钥密码'
+./sign-self.sh zeehox-cast-1.0.0-unsigned.hap zeehox-cast-1.0.0-selfsigned.hap
+hdc install -r zeehox-cast-1.0.0-selfsigned.hap</code></pre>
+      <p class="muted">脚本见 <a href="./sign-self.sh">sign-self.sh</a>。<code>.cer</code> 需要是证书链。</p>
+    </div>
+  </section>
+
+  <section class="method" data-method="own" id="own">
+    <div class="card">
+      <h3>自己的包名</h3>
+      <p>要用自己的华为账号签名时，不能签现在发布的这两个包。需要源码，把 <code>harmony-shell/AppScope/app.json5</code> 的 <code>bundleName</code> 改成你自己的包名，重新构建，再用你自己账号下的调试证书和 Profile 签名。</p>
+      <p>源码仓库目前未公开。只改未签名包里的配置文件不够。安装和启动命令里的包名也要换成你的新包名。</p>
+    </div>
+  </section>
+
+  <h2>共用准备：设备</h2>
   <div class="card">
     <ol>
       <li>打开<strong>开发者模式</strong>：<span class="muted">设置 → 关于本机 → 连续点击「软件版本」约 7 次，输入锁屏密码。</span></li>
@@ -133,7 +163,7 @@
     </ol>
   </div>
 
-  <h2>2. 在电脑上安装 hdc 工具</h2>
+  <h2>共用准备：hdc</h2>
   <p class="muted">
     <code>hdc</code>（HarmonyOS Device Connector）来自华为「Command Line Tools for HarmonyOS」，
     或随 DevEco Studio 一起安装。三种系统选对应的命令行工具包即可。
@@ -183,37 +213,6 @@ hdc list targets</code></pre></li>
     </ol>
   </div>
 
-  <h2>3. 安装 ZeehoX 投屏</h2>
-  <div class="card">
-    <p>从上方下载 <code>zeehox-cast-1.0.0.hap</code>，手机保持解锁并已连接，然后安装：</p>
-    <p class="muted">已签名包 SHA-256：<code style="word-break:break-all">d8b3ca4580633b499ee2567a6db33812330d54ad7f96f93280975fd0349f2380</code></p>
-    <p class="muted">若你下载的是未签名包，先按下面「自行签名」签好，再安装签好的文件，不要直接安装 <code>zeehox-cast-1.0.0-unsigned.hap</code>。</p>
-    <pre><code>hdc list targets            # 应列出设备序列号, 而不是 [Empty]
-hdc install -r zeehox-cast-1.0.0.hap   # 安装, 成功会提示 install bundle successfully</code></pre>
-    <p class="muted">多设备时指定目标：<code>hdc -t &lt;序列号&gt; install -r zeehox-cast-1.0.0.hap</code>。</p>
-    <p>卸载：</p>
-    <pre><code>hdc uninstall com.arter.zeehox.cast</code></pre>
-  </div>
-
-
-  <h2>自行签名未签名包</h2>
-  <div class="card">
-    <p>下载 <a href="./zeehox-cast-1.0.0-unsigned.hap">zeehox-cast-1.0.0-unsigned.hap</a>。这个文件不能直接安装。</p>
-    <p>自行签名需要调试证书链 <code>.cer</code>、私钥库 <code>.p12</code>、密钥别名，以及包名为 <code>com.arter.zeehox.cast</code>、设备列表包含本机 UDID 的调试 Profile <code>.p7b</code>。</p>
-    <p><code>com.arter.zeehox.cast</code> 已登记在本开发者的应用下。其他人自己的华为账号通常申请不到同一包名的调试 Profile。可以加入本应用所在的 AppGallery Connect 团队后，用自己的调试证书申请包含本机 UDID 的 Profile；也可以从源码 <a href="https://github.com/zeehox/zeehox/tree/harmony-cast-only">harmony-cast-only</a> 改成自己的包名后重新构建，再用自己账号下的应用签名。只改未签名包里的配置文件不够，编译后的字节码里也写着包名。</p>
-    <p>仓库里的 <a href="./sign-self.sh">sign-self.sh</a> 会调用 <code>hap-sign-tool.jar</code>。密码放在环境变量里：</p>
-    <pre><code>export HAP_SIGN_TOOL="$HOME/command-line-tools/sdk/default/openharmony/toolchains/lib/hap-sign-tool.jar"
-export KEYSTORE=./my.p12
-export ALIAS=debugKey
-export CERT=./my.cer
-export PROFILE=./my.p7b
-export KEYSTORE_PWD='你的密钥库密码'
-export KEY_PWD='你的密钥密码'
-./sign-self.sh zeehox-cast-1.0.0-unsigned.hap zeehox-cast-1.0.0-selfsigned.hap
-hdc install -r zeehox-cast-1.0.0-selfsigned.hap</code></pre>
-    <p class="muted"><code>.cer</code> 需要是证书链。签名成功后只安装签好的包。</p>
-  </div>
-
   <h2>常见问题</h2>
   <div class="card">
     <ul>
@@ -230,14 +229,26 @@ hdc install -r zeehox-cast-1.0.0-selfsigned.hap</code></pre>
 </div>
 
 <script>
-  const tabs = document.querySelectorAll('.tabs button');
-  const panes = document.querySelectorAll('.os');
-  tabs.forEach((t) => t.addEventListener('click', () => {
-    tabs.forEach((x) => x.classList.remove('active'));
-    panes.forEach((x) => x.classList.remove('active'));
+  document.querySelectorAll('.tabs button[data-os]').forEach((t) => t.addEventListener('click', () => {
+    document.querySelectorAll('.tabs button[data-os]').forEach((x) => x.classList.remove('active'));
+    document.querySelectorAll('.os').forEach((x) => x.classList.remove('active'));
     t.classList.add('active');
     document.querySelector('.os.' + t.dataset.os).classList.add('active');
   }));
+  const methodButtons = document.querySelectorAll('#method-tabs button');
+  const methodPanes = document.querySelectorAll('.method');
+  function showMethod(name) {
+    const known = ['signed', 'team', 'own'];
+    const method = known.includes(name) ? name : 'signed';
+    methodButtons.forEach((btn) => btn.classList.toggle('active', btn.dataset.method === method));
+    methodPanes.forEach((pane) => pane.classList.toggle('active', pane.dataset.method === method));
+  }
+  methodButtons.forEach((btn) => btn.addEventListener('click', () => {
+    showMethod(btn.dataset.method);
+    history.replaceState(null, '', '#' + btn.dataset.method);
+    document.getElementById(btn.dataset.method).scrollIntoView({behavior:'smooth', block:'start'});
+  }));
+  showMethod(location.hash.replace('#', ''));
 </script>
 </body>
 </html>

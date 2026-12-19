@@ -16,9 +16,11 @@
 
 两个包内容相同，下载时按文件名区分。未签名包用 `hdc install` 会失败，需要先自行签名。
 
-## 两种安装方式
+## 安装方式
 
-### 1. 下载已签名包
+下载页和 [安装说明](https://zeehox.github.io/zeehox-pages/install.html) 按方式分成三个标签：开发者已签名包、团队成员自行签名、自己的包名。
+
+### 开发者已签名包
 
 华为调试签名只能装在签名时已登记 UDID 的手机上：
 
@@ -30,7 +32,7 @@
 第 3 步完成之前下载的已签名包，无论版本号是否相同都装不上（提示签名或设备校验失败）。
 未签名包不受这次重新发布影响，但它本身不能安装。
 
-### 2. 下载未签名包，自行签名
+### 团队成员自行签名
 
 未签名包：<https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.0-unsigned.hap>
 
@@ -40,10 +42,7 @@
 - 调试 Profile `.p7b`，包名必须是 `com.arter.zeehox.cast`，设备列表必须包含这台手机的 UDID；
 - Command Line Tools 里的 `hap-sign-tool.jar`。
 
-`com.arter.zeehox.cast` 已登记在本开发者的应用下。其他人自己的华为账号通常申请不到同一包名的调试 Profile。这时可以：
-
-1. 加入本应用所在的 AppGallery Connect 团队后，用自己的调试证书申请包含本机 UDID 的 Profile，再签名这份未签名包。以后只更新自己的 Profile 并重签，不必等开发者重新发包。
-2. 从源码 [harmony-cast-only](https://github.com/zeehox/zeehox/tree/harmony-cast-only) 改成你自己的包名后重新构建，再用你自己账号下的应用签名。只改未签名包里的配置文件不够，编译后的 `ets/modules.abc` 里也写着包名。
+`com.arter.zeehox.cast` 已登记在本开发者的应用下。其他人自己的华为账号通常申请不到同一包名的调试 Profile。只有已加入本应用所在 AppGallery Connect 团队、并且能为这个包名申请调试 Profile 的人，才能签这份未签名包。以后只更新自己的 Profile 并重签，不必等开发者重新发包。
 
 签名示例（密码放在环境变量里，不要写进仓库）：
 
@@ -60,6 +59,10 @@ hdc install -r zeehox-cast-1.0.0-selfsigned.hap
 ```
 
 `.cer` 需要是证书链。如果签名工具提示 Profile 证书必须是证书链，请改用下载调试证书时得到的完整链文件。
+
+### 自己的包名
+
+要用自己的华为账号签名时，不能签现在发布的包。需要源码，把 `harmony-shell/AppScope/app.json5` 的包名改成自己的后重新构建，再用自己账号下的调试 Profile 签名。源码仓库目前未公开。只改未签名包里的配置文件不够。
 
 ## 安装概述（命令行侧载）
 
