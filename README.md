@@ -6,13 +6,13 @@
 在线页面：<https://zeehox.github.io/zeehox-release/>
 
 - 应用：「ZeehoX 投屏」，包名 / bundle：`com.arter.zeehox.cast`
-- 当前版本：v1.0.6（`versionCode` 73）
+- 当前版本：v1.0.7（`versionCode` 74）
 - **已签名包**（开发者调试签名，只能装在已登记 UDID 的手机上）：
-  [`zeehox-cast-1.0.6.hap`](./zeehox-cast-1.0.6.hap)，约 2.7 MB，
-  SHA-256 `c97b6b2e9c22d845452fef3ae3180d1f6a81bcd4cd037f197fea95ef56539395`
+  [`zeehox-cast-1.0.7.hap`](./zeehox-cast-1.0.7.hap)，约 2.8 MB，
+  SHA-256 `d1207c78903f4e8c6e31457b8ba29c669ae1587787397385706616fe97984df2`
 - **未签名包**（不能直接安装，给能自行签名的人）：
-  [`zeehox-cast-1.0.6-unsigned.hap`](./zeehox-cast-1.0.6-unsigned.hap)，约 2.6 MB，
-  SHA-256 `1b4e05c7d64e40d5cd6b469c03251d5acefe56c1d3413537e230dddbc40b9bba`
+  [`zeehox-cast-1.0.7-unsigned.hap`](./zeehox-cast-1.0.7-unsigned.hap)，约 2.7 MB，
+  SHA-256 `58a7d7485c0c017d977932886c85fedc974d5bdd8a6f153d54c7fa6769c5a0d6`
 
 两个包内容相同，下载时按文件名区分。未签名包用 `hdc install` 会失败，需要先自行签名。
 
@@ -37,7 +37,7 @@
 没有电脑时，可以全程在手机上完成：
 
 1. 手机打开开发者模式（设置 → 关于本机 → 连续点击「软件版本」约 7 次）；
-2. 在手机浏览器里下载未签名包 [`zeehox-cast-1.0.6-unsigned.hap`](./zeehox-cast-1.0.6-unsigned.hap)；
+2. 在手机浏览器里下载未签名包 [`zeehox-cast-1.0.7-unsigned.hap`](./zeehox-cast-1.0.7-unsigned.hap)；
 3. 打开 hokit，用你自己的华为账号登录；
 4. 在 hokit 里选中这个未签名包，按提示签名并安装。
 
@@ -47,7 +47,7 @@
 
 ### 团队成员自行签名
 
-未签名包：<https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.6-unsigned.hap>
+未签名包：<https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.7-unsigned.hap>
 
 自行签名需要同时具备：
 
@@ -67,8 +67,8 @@ export CERT=./my.cer
 export PROFILE=./my.p7b
 export KEYSTORE_PWD='你的密钥库密码'
 export KEY_PWD='你的密钥密码'
-./sign-self.sh zeehox-cast-1.0.6-unsigned.hap zeehox-cast-1.0.6-selfsigned.hap
-hdc install -r zeehox-cast-1.0.6-selfsigned.hap
+./sign-self.sh zeehox-cast-1.0.7-unsigned.hap zeehox-cast-1.0.7-selfsigned.hap
+hdc install -r zeehox-cast-1.0.7-selfsigned.hap
 ```
 
 `.cer` 需要是证书链。如果签名工具提示 Profile 证书必须是证书链，请改用下载调试证书时得到的完整链文件。
@@ -98,10 +98,10 @@ hdc install -r zeehox-cast-1.0.6-selfsigned.hap
 ### 3. 安装 / 卸载
 ```bash
 hdc list targets                              # 确认设备已连接
-hdc install -r zeehox-cast-1.0.6.hap          # 安装已签名包，或你自己签好的包
+hdc install -r zeehox-cast-1.0.7.hap          # 安装已签名包，或你自己签好的包
 hdc uninstall com.arter.zeehox.cast           # 卸载
 ```
-多设备用 `hdc -t <序列号> install -r zeehox-cast-1.0.6.hap`。
+多设备用 `hdc -t <序列号> install -r zeehox-cast-1.0.7.hap`。
 
 完整图文见在线页面：<https://zeehox.github.io/zeehox-release/>
 安装教程：<https://zeehox.github.io/zeehox-pages/install.html>
