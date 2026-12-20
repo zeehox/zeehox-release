@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>ZeehoX 完整版 · 隐私政策</title>
+<style>
+  :root {
+    --bg: #0b0d12; --panel: #141821; --line: #262d3b; --text: #e8edf6; --muted: #8a93a6; --accent: #2b74ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px 16px 72px;
+    background: radial-gradient(1200px 600px at 50% -10%, #16233f 0%, var(--bg) 60%) fixed;
+    color: var(--text);
+    font: 15px/1.7 -apple-system, "PingFang SC", "Microsoft YaHei", Segoe UI, Roboto, sans-serif;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  a { color: var(--accent); }
+  h1 { font-size: 24px; margin: 0 0 12px; }
+  h2 { font-size: 18px; margin: 28px 0 10px; }
+  h3 { font-size: 16px; margin: 18px 0 8px; color: #c9d2e3; }
+  p, li { color: #d5dbe8; }
+  .meta { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
+  code { background: #0e1219; padding: 1px 6px; border-radius: 6px; font-size: 13px; }
+  ul { padding-left: 1.2em; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 14px; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--panel); color: #c9d2e3; }
+  .nav { margin-bottom: 18px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav"><a href="./">← 返回下载页</a> · <a href="./privacy.html">投屏版隐私政策</a></div>
+    <h1>ZeehoX 完整版 · 隐私政策</h1>
+    <div class="meta">公开页 · 与当前完整版实现一致</div>
+    <p><strong>应用名称</strong>：ZeehoX 完整版 <strong>包名</strong>：<code>com.arter.zeehoo</code> <strong>更新日期</strong>：2026-12-20 <strong>生效日期</strong>：2026-12-20</p>
+<p>ZeehoX 完整版是第三方非官方客户端，<strong>与极核（ZEEHO）官方无关</strong>。它用你自己的极核账号访问极核云端，在鸿蒙手机上查看车况、控制车辆，并把码表或导航投到车辆仪表。本应用<strong>没有自己的账号系统和服务器</strong>：你的账号与车辆数据只在你的手机和极核服务器之间传输。请在使用前阅读本政策；继续使用即表示你了解我们如何处理相关信息。</p>
+<hr />
+<h2>1. 我们处理哪些信息</h2>
+<h3>1.1 账号与登录凭据</h3>
+<ul>
+<li><strong>手机号与短信验证码</strong>：用手机号登录时，手机号、图形验证结果和短信验证码直接发送给极核服务器完成登录，本应用不保存验证码。</li>
+<li><strong>Token</strong>：登录成功后极核返回的访问 Token，以及你手动导入的 Token，<strong>加密保存在本机</strong>应用私有存储中，用于之后访问极核云端。Token 不写入日志。</li>
+<li><strong>复制 Token</strong>：只有你在「我的」页点「复制 Token」并确认后，Token 才会写入系统剪贴板。剪贴板内容可能被你之后打开的其他应用读取，请只粘贴到你信任的地方，不要发给他人。</li>
+<li>账号的用户 ID、昵称等基本资料随登录结果一起保存在本机，用于在多个账号之间切换。</li>
+</ul>
+<h3>1.2 车辆数据</h3>
+<p>为显示车况和执行你的操作，应用从极核服务器读取并在本机缓存（加密）你账号下的车辆信息，包括车架号（界面中脱敏显示）、电量与续航、车辆状态与设置、停车位置、骑行记录与轨迹、消息、胎压、OTA 信息、NFC 钥匙、车辆分享与积分等。远程控车、修改车辆设置、绑定或解绑车辆、分享车辆等写操作，只在你确认后才发送给极核服务器。</p>
+<p>绑定车辆时你填写的车架号、姓名和身份证号会直接发送给极核服务器，本应用不保存。</p>
+<h3>1.3 位置信息（可选）</h3>
+<ul>
+<li><strong>车辆停车位置</strong>：来自极核服务器。你可以在「我的」页关闭位置显示。显示停车地址时，车辆坐标会发送给设备的系统地理编码服务换算成地址。</li>
+<li><strong>手机位置</strong>：仅在使用 GPS 测速、导航码表或高德实景导航时读取，用途与投屏版相同，投屏或导航结束即停止，不上传给我们，也不写入本地长期存储。</li>
+<li>鸿蒙系统要求应用有位置权限才能搜索附近的 Wi‑Fi 直连仪表；搜索本身不读取位置。</li>
+</ul>
+<h3>1.4 投屏</h3>
+<p>投屏相关的信息处理（配对记录、屏幕录制、扫码配对、诊断日志）与 <a href="./privacy.html">投屏版隐私政策</a> 第 1.1–1.5 节相同。</p>
+<h3>1.5 本机偏好</h3>
+<p>外观、快捷开关、自动签到、投屏设置、已提示过的新版本号等偏好保存在本机。</p>
+<hr />
+<h2>2. 权限说明</h2>
+<table>
+<tr><th>权限 / 能力</th><th>使用场景</th><th>是否可关闭</th></tr>
+<tr><td>网络</td><td>访问极核云端、地图服务、检查更新、投屏通信</td><td>关闭则无法使用</td></tr>
+<tr><td>WLAN / 网络信息</td><td>搜索与连接仪表</td><td>关闭则无法投屏</td></tr>
+<tr><td>位置（大致/精确）</td><td>GPS 测速、导航、搜索附近仪表</td><td>可关；关闭后这些功能不可用，车辆功能不受影响</td></tr>
+<tr><td>后台运行 / 运行锁</td><td>投屏过程中降低被系统挂起概率</td><td>随投屏会话起止</td></tr>
+<tr><td>系统录屏确认</td><td>仅镜像投屏</td><td>可拒</td></tr>
+<tr><td>剪贴板（写入）</td><td>仅在你确认「复制 Token」时</td><td>不点就不会写入</td></tr>
+</table>
+<hr />
+<h2>3. 信息存储与期限</h2>
+<ul>
+<li>账号、Token 与车辆缓存加密保存在本机应用私有存储中，直到你在「我的」页退出该账号、清除应用数据或卸载应用。退出账号只从本机移除，不会注销极核账号。</li>
+<li>诊断日志的保存方式与投屏版相同：本机保留最近 7 天，只有你主动导出才会离开手机。</li>
+<li>我们没有服务器，不保存你的任何账号或车辆数据。</li>
+</ul>
+<hr />
+<h2>4. 共享与披露</h2>
+<p>我们不会出售你的个人信息。使用过程中，以下第三方会处理相关信息：</p>
+<ul>
+<li><strong>极核云端（tapi.zeehoev.com、h5.zeehoev.com）</strong>：登录、读取车辆数据和执行车辆操作时，你的手机号、验证码、Token 和操作内容发送给极核服务器。极核对这些信息的处理适用极核官方的隐私政策。本应用以模仿官方客户端的方式访问这些接口，极核可能不认可这种访问方式。</li>
+<li><strong>高德地图</strong>：导航码表的地点搜索与骑行路线、高德实景导航由高德开放平台 SDK 提供；骑行轨迹回放的地图由高德 Web 地图（webapi.amap.com）显示。使用时，搜索文字、起终点与实时位置、回放的轨迹坐标，以及 SDK 所需的设备信息与网络信息会发送给高德服务器，适用 <a href="https://lbs.amap.com/pages/privacy/">高德开放平台隐私权政策</a>。</li>
+<li><strong>系统地理编码服务</strong>：停车地址换算，以及高德搜索不可用时的地点搜索。</li>
+<li><strong>OpenStreetMap</strong>：导航码表的地图底图（tile.openstreetmap.org）。请求中不含账号信息。</li>
+<li><strong>GitHub</strong>：检查更新读取 zeehox.github.io 上的版本文件，码表主题列表来自 raw.githubusercontent.com。请求中不含个人信息，GitHub 会看到你的 IP 地址。</li>
+<li><strong>法律法规</strong>或有权机关依法要求，以及保护用户或公众安全所必需且合法的情形。</li>
+</ul>
+<hr />
+<h2>5. 风险提示</h2>
+<ul>
+<li>完整版安装包里包含访问极核云端所需的应用标识与签名密钥，任何人解开安装包都能读到。极核可能因此更换密钥、限制接口或对异常访问采取措施，届时完整版的登录与车辆功能会失效。</li>
+<li>Token 等同于你账号的登录凭据，拿到它的人可以查看和控制你的车。请不要把 Token 或导出的账号文件发给他人。</li>
+<li>远程控车等操作会真实作用于车辆，请在安全的情况下使用。</li>
+</ul>
+<hr />
+<h2>6. 未成年人</h2>
+<p>本应用面向车主使用。若你为未成年人，请在监护人指导下使用。</p>
+<hr />
+<h2>7. 你的权利</h2>
+<p>你可以通过系统设置管理权限；可在「我的」页退出账号、关闭位置显示；也可以清除应用数据或卸载应用，删除本机保存的全部信息。你在极核服务器上的数据，请按极核官方的方式管理。</p>
+<p>如对本政策有疑问，请通过下载页上的开发者联系方式与我们联系。</p>
+<hr />
+<h2>8. 政策更新</h2>
+<p>我们可能适时更新本政策，并在下载页或版本说明中注明更新后的生效日期。</p>
+  </div>
+</body>
+</html>

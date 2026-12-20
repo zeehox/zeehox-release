@@ -1,0 +1,14 @@
+{
+  "cast": {
+    "versionCode": 75,
+    "versionName": "1.0.8",
+    "note": "镜像模式新增高德实景导航；导航码表改用高德搜索与骑行路线（高德不可用时自动改用系统地图与 OpenStreetMap）；新增检查更新，并同步骑行回放投屏等改进。安装包约 97 MB。",
+    "url": "https://zeehox.github.io/zeehox-release/"
+  },
+  "full": {
+    "versionCode": 66,
+    "versionName": "0.22.1",
+    "note": "首次公开：账号登录、车况、远程控车、车辆设置、骑行记录与回放，以及与投屏版相同的投屏和高德导航；「我的」页可复制 Token 和检查更新。安装包约 98 MB。",
+    "url": "https://zeehox.github.io/zeehox-release/"
+  }
+}

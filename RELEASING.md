@@ -23,26 +23,32 @@ hvigorw assembleHap --mode module -p product=default -p buildMode=debug --no-dae
 - 未签名：`entry/build/default/outputs/default/entry-default-unsigned.hap`
 - 若本机构建配置了签名，也可能同时出现 `entry-default-signed.hap`。对外发布的已签名包仍以本机调试 Profile 重新签名为准。
 
-只发布 `harmony-cast-only` 分支构建的「ZeehoX 投屏」（`com.arter.zeehox.cast`），**不要发布 `main` 的完整版**：
-完整版字节码内含官方协议凭据，`.hap` 可被反编译。
+本仓库发布两个版本：
+
+- 「ZeehoX 投屏」（`com.arter.zeehox.cast`）：从 `harmony-cast-only` 分支构建，版本号在该分支单独维护。
+- 「ZeehoX 完整版」（`com.arter.zeehoo`）：从 `main` 构建。版本号由 `tools/harmony-generate.mjs` 按 `gradle.properties` 的 `webnext.versionName` / `webnext.versionCode` 生成，与 Android、网页版共用，构建时会覆盖手改的 `app.json5`。
+
+> **完整版风险**：完整版字节码内含极核官方协议凭据（`ProtocolCredentials`），`.hap` 可被直接解包读出。是否公开发布由开发者决定（2026-12-20 起公开），下载页和完整版隐私政策必须保留风险提示。投屏版绝不能带这些凭据。
 
 命名：
 
-- 已签名包：`zeehox-cast-<版本>.hap`
-- 未签名包：`zeehox-cast-<版本>-unsigned.hap`
+- 投屏版：`zeehox-cast-<版本>.hap`、`zeehox-cast-<版本>-unsigned.hap`
+- 完整版：`zeehox-full-<版本>.hap`、`zeehox-full-<版本>-unsigned.hap`
 
-两个文件都提交到本仓库根目录，由 Pages 提供下载。新版本提交后删除旧版本的这两个文件。
+文件都提交到本仓库根目录，由 Pages 提供下载。新版本提交后删除同一版本线的旧文件。GitHub 单个文件上限 100 MiB：两个包都依赖 `module.json5` 的 `compressNativeLibs: true` 才能压在约 97–98 MiB，超过上限时改用 GitHub Releases 存放安装包（需要先在发布机上 `gh auth login`）。
 
-上传前检查未签名包字节码里没有协议凭据（输出应为空）：
+上传前检查**投屏版**两个包的字节码里没有协议凭据，也没有完整版的高德 Key（输出应为空）：
 
 ```bash
-unzip -p zeehox-cast-<版本>-unsigned.hap ets/modules.abc | strings | grep -E 'tapi\.zeehoev|cfmoto-x-sign|APP_SECRET|ProtocolCredentials'
+unzip -p zeehox-cast-<版本>-unsigned.hap ets/modules.abc | strings | grep -E 'tapi\.zeehoev|cfmoto-x-sign|APP_SECRET|ProtocolCredentials|2fcdd333'
 ```
 
 > 当前对外已签名包是**调试签名**，只能装到已加入该 Profile 设备白名单的设备。
 > 换成新的 Profile、证书或白名单后，必须重新签名已签名包，并同时更新未签名包，保证两者来自同一次构建。
 
 ## 2. 更新下载页
+
+更新 `latest.json`：`cast` 和 `full` 两项分别填该版本的 `versionCode`、`versionName`、`note`（会显示在 App 的更新弹窗里）和 `url`。App 启动时读取它提示新版本，`versionCode` 写错会导致不提示或反复提示。
 
 把 `index.html` 和 `README.md` 里的：
 
