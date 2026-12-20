@@ -5,9 +5,9 @@ ZeehoX 是 **HarmonyOS NEXT** 应用，有两个版本，可以同时安装：
 | | ZeehoX 投屏 | ZeehoX 完整版 |
 |---|---|---|
 | 包名 | `com.arter.zeehox.cast` | `com.arter.zeehoo` |
-| 当前版本 | v1.0.8（`versionCode` 75） | v0.22.1（`versionCode` 66），首次公开 |
+| 当前版本 | v1.0.9（`versionCode` 76） | v0.22.2（`versionCode` 67） |
 | 登录 | 不需要 | 需要极核账号（手机号验证码或导入 Token） |
-| 功能 | 虚拟码表、整屏镜像、导航码表、高德实景导航投到仪表 | 投屏全部功能，另有车况、远程控车、车辆设置、骑行记录与回放、消息、胎压、OTA 信息、NFC 钥匙、分享车辆等 |
+| 功能 | 虚拟码表、整屏镜像、导航码表投到仪表 | 投屏全部功能，另有车况、远程控车、车辆设置、骑行记录与回放、消息、胎压、OTA 信息、NFC 钥匙、分享车辆等 |
 
 本仓库发布安装包，并提供下载与安装说明。在线页面：<https://zeehox.github.io/zeehox-release/>
 
@@ -19,22 +19,26 @@ ZeehoX 是 **HarmonyOS NEXT** 应用，有两个版本，可以同时安装：
 
 | 文件 | 大小 | SHA-256 |
 |---|---|---|
-| [`zeehox-cast-1.0.8.hap`](./zeehox-cast-1.0.8.hap)（投屏版，已签名） | 约 96.6 MB | `055c4342523c341ec76efeb1814e6bc5a747377b56a69ef9810e98358f0fe7ee` |
-| [`zeehox-cast-1.0.8-unsigned.hap`](./zeehox-cast-1.0.8-unsigned.hap)（投屏版，未签名） | 约 96.5 MB | `de05e6004b26efc2950d8958e1881e535bc733c16c47aaf650e3b4cb10adfe00` |
-| [`zeehox-full-0.22.1.hap`](./zeehox-full-0.22.1.hap)（完整版，已签名） | 约 98.0 MB | `8e812107ac3012ef4b99cb3447529c404570717d2d09bac6f2bf4e6a7cfbadcd` |
-| [`zeehox-full-0.22.1-unsigned.hap`](./zeehox-full-0.22.1-unsigned.hap)（完整版，未签名） | 约 97.9 MB | `09e966f96e2eebd725c992c931901dbce32d0ffc6cdce53081112cd2c89a3a3f` |
+| [`zeehox-cast-1.0.9.hap`](./zeehox-cast-1.0.9.hap)（投屏版，已签名） | 约 1.9 MB | `a9632666fd6c24cbb6e73da12a2d7036ce292fe2b58f9391d99777660b0df028` |
+| [`zeehox-cast-1.0.9-unsigned.hap`](./zeehox-cast-1.0.9-unsigned.hap)（投屏版，未签名） | 约 1.9 MB | `b316af3b758615b0d1657bd4e9057c9ec7031b06794ffda2f3b0fad0d95783c3` |
+| [`zeehox-full-0.22.2.hap`](./zeehox-full-0.22.2.hap)（完整版，已签名） | 约 98.0 MB | `f152626d0101a4e7a5f06f0313ced8a7377ae9f23ec8f4a35999e8ae627046f9` |
+| [`zeehox-full-0.22.2-unsigned.hap`](./zeehox-full-0.22.2-unsigned.hap)（完整版，未签名） | 约 97.9 MB | `8582592d22983e38e7f689c7a223974fa8de188207e14ea7424605223c5b495b` |
 
 两个 App 启动时会读取 [`latest.json`](./latest.json) 提示新版本，也可以在 App 里手动「检查更新」。
 
 ## 更新说明
 
-**投屏版 v1.0.8**
+**投屏版 v1.0.9**
 
-- 镜像模式新增「高德实景导航」：搜索地点后进入高德电动车导航，画面镜像到仪表，需要屏幕常亮。
-- 导航码表优先用高德搜索地点、规划骑行路线；高德暂时不可用时，地点改用系统地图服务，路线改用 OpenStreetMap（可能与实际道路偏差几百米）。
-- 新增检查更新：打开 App 时自动检查，投屏页底部也可手动检查。
-- 同步完整版的骑行回放投屏、电池读数条、GPS 测速更跟手等改进。
-- 安装包因高德导航组件变大到约 97 MB。
+- 去掉高德地图组件。镜像模式不再提供高德实景导航。安装包从约 97 MB 降到约 1.9 MB。
+- 导航码表的地点改用系统地图服务，路线改用 OpenStreetMap。地图放大，接近路口时提示转向。
+- 码表速度会刷新。导航定位改为有新位置就更新，码表帧率提到 20。
+- 以上未实车验证。
+
+**完整版 v0.22.2**
+
+- 保留高德导航。导航码表地图放大，接近路口时提示转向。
+- 码表速度会刷新。导航定位改为有新位置就更新，码表帧率提到 20。
 - 以上未实车验证。
 
 **完整版 v0.22.1（首次公开）**
@@ -65,7 +69,7 @@ ZeehoX 是 **HarmonyOS NEXT** 应用，有两个版本，可以同时安装：
 没有电脑时，可以全程在手机上完成：
 
 1. 手机打开开发者模式（设置 → 关于本机 → 连续点击「软件版本」约 7 次）；
-2. 在手机浏览器里下载对应版本的未签名包（投屏版 [`zeehox-cast-1.0.8-unsigned.hap`](./zeehox-cast-1.0.8-unsigned.hap)，完整版 [`zeehox-full-0.22.1-unsigned.hap`](./zeehox-full-0.22.1-unsigned.hap)）；
+2. 在手机浏览器里下载对应版本的未签名包（投屏版 [`zeehox-cast-1.0.9-unsigned.hap`](./zeehox-cast-1.0.9-unsigned.hap)，完整版 [`zeehox-full-0.22.2-unsigned.hap`](./zeehox-full-0.22.2-unsigned.hap)）；
 3. 打开 hokit，用你自己的华为账号登录；
 4. 在 hokit 里选中这个未签名包，按提示签名并安装。
 
@@ -75,7 +79,7 @@ ZeehoX 是 **HarmonyOS NEXT** 应用，有两个版本，可以同时安装：
 
 ### 团队成员自行签名
 
-未签名包：投屏版 <https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.8-unsigned.hap>，完整版 <https://zeehox.github.io/zeehox-release/zeehox-full-0.22.1-unsigned.hap>
+未签名包：投屏版 <https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.9-unsigned.hap>，完整版 <https://zeehox.github.io/zeehox-release/zeehox-full-0.22.2-unsigned.hap>
 
 自行签名需要同时具备：
 
@@ -95,8 +99,8 @@ export CERT=./my.cer
 export PROFILE=./my.p7b
 export KEYSTORE_PWD='你的密钥库密码'
 export KEY_PWD='你的密钥密码'
-./sign-self.sh zeehox-cast-1.0.8-unsigned.hap zeehox-cast-1.0.8-selfsigned.hap
-hdc install -r zeehox-cast-1.0.8-selfsigned.hap
+./sign-self.sh zeehox-cast-1.0.9-unsigned.hap zeehox-cast-1.0.9-selfsigned.hap
+hdc install -r zeehox-cast-1.0.9-selfsigned.hap
 ```
 
 `.cer` 需要是证书链。如果签名工具提示 Profile 证书必须是证书链，请改用下载调试证书时得到的完整链文件。
@@ -126,8 +130,8 @@ hdc install -r zeehox-cast-1.0.8-selfsigned.hap
 ### 3. 安装 / 卸载
 ```bash
 hdc list targets                              # 确认设备已连接
-hdc install -r zeehox-cast-1.0.8.hap          # 投屏版已签名包，或你自己签好的包
-hdc install -r zeehox-full-0.22.1.hap         # 完整版已签名包
+hdc install -r zeehox-cast-1.0.9.hap          # 投屏版已签名包，或你自己签好的包
+hdc install -r zeehox-full-0.22.2.hap         # 完整版已签名包
 hdc uninstall com.arter.zeehox.cast           # 卸载投屏版
 hdc uninstall com.arter.zeehoo                # 卸载完整版
 ```
