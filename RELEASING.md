@@ -48,7 +48,7 @@ unzip -p zeehox-cast-<版本>-unsigned.hap ets/modules.abc | strings | grep -E '
 
 ## 2. 更新下载页
 
-更新 `latest.json`：`cast` 和 `full` 两项分别填该版本的 `versionCode`、`versionName`、`note`（会显示在 App 的更新弹窗里）和 `url`。App 启动时读取它提示新版本，`versionCode` 写错会导致不提示或反复提示。
+更新 `latest.json`：`cast` 和 `full` 两项分别填该版本的 `versionCode`、`versionName`、`note`（会显示在 App 的更新弹窗里）和 `url`（完整版填 https://www.sydxky.cn/detail.php?id=1788，投屏版填本仓库发布页）。App 启动时读取它提示新版本，`versionCode` 写错会导致不提示或反复提示。
 
 把 `index.html` 和 `README.md` 里的：
 
