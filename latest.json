@@ -6,9 +6,9 @@
     "url": "https://zeehox.github.io/zeehox-release/"
   },
   "full": {
-    "versionCode": 73,
-    "versionName": "0.25.0",
-    "note": "新增桌面卡片与电池等效循环估算；导航可选电动车 / 摩托车 / 自行车、常用地点、路口转向提示；高德 Key 改为其他车辆自行填写；停车地图改用华为地图；修复启动崩溃。未实车验证。",
+    "versionCode": 74,
+    "versionName": "0.26.0",
+    "note": "导航码表语音播报；修复导航码表定位与路线偏移；修复高德导航锁定后无法解锁；设置项补全单位；修复壁纸开关；自定义按键界面重做；子页面底部渐隐；移除回放投屏车机；未实车验证",
     "url": "https://zeehox.github.io/zeehox-release/"
   }
 }
