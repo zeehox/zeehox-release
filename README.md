@@ -5,7 +5,7 @@ ZeehoX 是 **HarmonyOS NEXT** 应用，有两个版本，可以同时安装：
 | | ZeehoX 投屏 | ZeehoX 完整版 |
 |---|---|---|
 | 包名 | `com.arter.zeehox.cast` | `com.arter.zeehoo` |
-| 当前版本 | v1.0.9（`versionCode` 76） | v0.22.2（`versionCode` 67） |
+| 当前版本 | v1.0.9（`versionCode` 76） | v0.25.0（`versionCode` 73） |
 | 登录 | 不需要 | 需要极核账号（手机号验证码或导入 Token） |
 | 功能 | 虚拟码表、整屏镜像、导航码表投到仪表 | 投屏全部功能，另有车况、远程控车、车辆设置、骑行记录与回放、消息、胎压、OTA 信息、NFC 钥匙、分享车辆等 |
 
@@ -21,8 +21,8 @@ ZeehoX 是 **HarmonyOS NEXT** 应用，有两个版本，可以同时安装：
 |---|---|---|
 | [`zeehox-cast-1.0.9.hap`](./zeehox-cast-1.0.9.hap)（投屏版，已签名） | 约 1.9 MB | `a9632666fd6c24cbb6e73da12a2d7036ce292fe2b58f9391d99777660b0df028` |
 | [`zeehox-cast-1.0.9-unsigned.hap`](./zeehox-cast-1.0.9-unsigned.hap)（投屏版，未签名） | 约 1.9 MB | `b316af3b758615b0d1657bd4e9057c9ec7031b06794ffda2f3b0fad0d95783c3` |
-| [`zeehox-full-0.22.2.hap`](./zeehox-full-0.22.2.hap)（完整版，已签名） | 约 98.0 MB | `f152626d0101a4e7a5f06f0313ced8a7377ae9f23ec8f4a35999e8ae627046f9` |
-| [`zeehox-full-0.22.2-unsigned.hap`](./zeehox-full-0.22.2-unsigned.hap)（完整版，未签名） | 约 97.9 MB | `8582592d22983e38e7f689c7a223974fa8de188207e14ea7424605223c5b495b` |
+| [`zeehox-full-0.25.0.hap`](./zeehox-full-0.25.0.hap)（完整版，已签名） | 约 98.0 MB | `98ea40c673bd9c65b01921e2fdd8c53802ad3a301b446b99e6d67ac7ffa4766e` |
+| [`zeehox-full-0.25.0-unsigned.hap`](./zeehox-full-0.25.0-unsigned.hap)（完整版，未签名） | 约 97.8 MB | `f1b6c4478806ca75f135a92a2565fb2265e363a4e1dff6183270780c63765d4f` |
 
 两个 App 启动时会读取 [`latest.json`](./latest.json) 提示新版本，也可以在 App 里手动「检查更新」。
 
@@ -33,6 +33,17 @@ ZeehoX 是 **HarmonyOS NEXT** 应用，有两个版本，可以同时安装：
 - 去掉高德地图组件。镜像模式不再提供高德实景导航。安装包从约 97 MB 降到约 1.9 MB。
 - 导航码表的地点改用系统地图服务，路线改用 OpenStreetMap。地图放大，接近路口时提示转向。
 - 码表速度会刷新。导航定位改为有新位置就更新，码表帧率提到 20。
+- 以上未实车验证。
+
+**完整版 v0.25.0**
+
+- 新增桌面卡片（1×2 / 2×2 / 2×4 / 4×4）：电量、状态、骑行与充电统计；时长自动换算为小时 / 天。
+- 电池新增等效循环估算（按本机记录，不等同于电池管理系统数据）。
+- 投屏导航可选电动车 / 摩托车 / 自行车；保存常用与最近地点；手机镜像导航时自动开始投屏。
+- 虚拟码表导航：路口转向箭头与提示，底图优先花瓣地图。
+- 高德：内置 Key 仅限开发者车辆，其他车辆请在「我的 → 系统 → 高德 Key」填写自己的 Key，可一键复制 AppID、测试 Key；骑行回放对其他车辆改为本机画轨迹。
+- 停车位置地图改用华为地图。
+- 修复：电池页「未保存的修改」误提示；启动崩溃问题。
 - 以上未实车验证。
 
 **完整版 v0.22.2**
@@ -69,7 +80,7 @@ ZeehoX 是 **HarmonyOS NEXT** 应用，有两个版本，可以同时安装：
 没有电脑时，可以全程在手机上完成：
 
 1. 手机打开开发者模式（设置 → 关于本机 → 连续点击「软件版本」约 7 次）；
-2. 在手机浏览器里下载对应版本的未签名包（投屏版 [`zeehox-cast-1.0.9-unsigned.hap`](./zeehox-cast-1.0.9-unsigned.hap)，完整版 [`zeehox-full-0.22.2-unsigned.hap`](./zeehox-full-0.22.2-unsigned.hap)）；
+2. 在手机浏览器里下载对应版本的未签名包（投屏版 [`zeehox-cast-1.0.9-unsigned.hap`](./zeehox-cast-1.0.9-unsigned.hap)，完整版 [`zeehox-full-0.25.0-unsigned.hap`](./zeehox-full-0.25.0-unsigned.hap)）；
 3. 打开 hokit，用你自己的华为账号登录；
 4. 在 hokit 里选中这个未签名包，按提示签名并安装。
 
@@ -79,7 +90,7 @@ ZeehoX 是 **HarmonyOS NEXT** 应用，有两个版本，可以同时安装：
 
 ### 团队成员自行签名
 
-未签名包：投屏版 <https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.9-unsigned.hap>，完整版 <https://zeehox.github.io/zeehox-release/zeehox-full-0.22.2-unsigned.hap>
+未签名包：投屏版 <https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.9-unsigned.hap>，完整版 <https://zeehox.github.io/zeehox-release/zeehox-full-0.25.0-unsigned.hap>
 
 自行签名需要同时具备：
 
@@ -131,7 +142,7 @@ hdc install -r zeehox-cast-1.0.9-selfsigned.hap
 ```bash
 hdc list targets                              # 确认设备已连接
 hdc install -r zeehox-cast-1.0.9.hap          # 投屏版已签名包，或你自己签好的包
-hdc install -r zeehox-full-0.22.2.hap         # 完整版已签名包
+hdc install -r zeehox-full-0.25.0.hap         # 完整版已签名包
 hdc uninstall com.arter.zeehox.cast           # 卸载投屏版
 hdc uninstall com.arter.zeehoo                # 卸载完整版
 ```
