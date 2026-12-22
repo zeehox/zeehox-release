@@ -89,7 +89,7 @@
     <table style="width:100%;border-collapse:collapse;font-size:14px;margin:10px 0">
       <tr><th style="text-align:left;padding:6px;border-bottom:1px solid var(--line)"></th><th style="text-align:left;padding:6px;border-bottom:1px solid var(--line)">ZeehoX 投屏</th><th style="text-align:left;padding:6px;border-bottom:1px solid var(--line)">ZeehoX 完整版</th></tr>
       <tr><td style="padding:6px">包名</td><td style="padding:6px"><code>com.arter.zeehox.cast</code></td><td style="padding:6px"><code>com.arter.zeehoo</code></td></tr>
-      <tr><td style="padding:6px">当前版本</td><td style="padding:6px">v1.0.9（76）</td><td style="padding:6px">v0.27.7（82）</td></tr>
+      <tr><td style="padding:6px">当前版本</td><td style="padding:6px">v1.0.9（76）</td><td style="padding:6px">v0.27.8（83）</td></tr>
       <tr><td style="padding:6px">要不要登录</td><td style="padding:6px">不需要</td><td style="padding:6px">需要极核账号（手机号验证码或导入 Token）</td></tr>
       <tr><td style="padding:6px">投屏到仪表</td><td style="padding:6px">虚拟码表、整屏镜像、导航码表</td><td style="padding:6px">同左，另可投骑行回放</td></tr>
       <tr><td style="padding:6px">车辆功能</td><td style="padding:6px">无</td><td style="padding:6px">车况、远程控车、车辆设置、骑行记录与回放、消息、胎压、OTA 信息、NFC 钥匙、分享车辆等</td></tr>
@@ -124,25 +124,29 @@
     <br />以上未实车验证。
     <br /><strong>v1.0.8</strong>：曾加入高德导航和检查更新。<strong>v1.0.7</strong>：针对投屏中途断开做了修复尝试；新增「导航码表」主题。更早版本见仓库提交记录。</p>
 
-  <h2>ZeehoX 完整版 v0.27.7</h2>
+  <h2>ZeehoX 完整版 v0.27.8</h2>
   <div class="download">
     <div class="ver">
       <b>已签名包</b>
-      <span>v0.27.7 · 调试签名 · 约 98.2 MB · 只能装在已登记 UDID 的手机上</span>
+      <span>v0.27.8 · 调试签名 · 约 98.2 MB · 只能装在已登记 UDID 的手机上</span>
     </div>
-    <a class="btn" href="./zeehox-full-0.27.7.hap" download>下载已签名包</a>
+    <a class="btn" href="./zeehox-full-0.27.8.hap" download>下载已签名包</a>
   </div>
-  <p class="note">文件：<code>zeehox-full-0.27.7.hap</code><br />
-    SHA-256：<code style="word-break:break-all">8f757d839cda50cfa6501116a443c0869c8675c5d363874ca581e160c732c1f0</code></p>
+  <p class="note">文件：<code>zeehox-full-0.27.8.hap</code><br />
+    SHA-256：<code style="word-break:break-all">d710a5a32daeda26c0b573c210cb6622b26b42c024587be9693af46aaecbdf2d</code></p>
   <div class="download">
     <div class="ver">
       <b>未签名包</b>
-      <span>v0.27.7 · 不能直接安装 · 约 98.0 MB · 供鸿蒙HDC助手或 hokit 签名</span>
+      <span>v0.27.8 · 不能直接安装 · 约 98.0 MB · 供鸿蒙HDC助手或 hokit 签名</span>
     </div>
-    <a class="btn secondary" href="./zeehox-full-0.27.7-unsigned.hap" download>下载未签名包</a>
+    <a class="btn secondary" href="./zeehox-full-0.27.8-unsigned.hap" download>下载未签名包</a>
   </div>
-  <p class="note">文件：<code>zeehox-full-0.27.7-unsigned.hap</code><br />
-    SHA-256：<code style="word-break:break-all">871a5b965e47b39bf5f599ed58bf5665919d74ad3543dc0c66df4009a0d5ba8f</code></p>
+  <p class="note">文件：<code>zeehox-full-0.27.8-unsigned.hap</code><br />
+    SHA-256：<code style="word-break:break-all">0a0afe983f91b818225e06a086bf56066ff233617822e83abba8f28b454c6f28</code></p>
+  <p class="note"><strong>v0.27.8 更新</strong>：
+    <br />· 充电保活的通知改为「充电记录」，显示当前电量和电量进度环，和投屏的保活通知区分开；不再需要开定位，更省手机电。
+    <br />· 修复：读到充电时 App 刚好在后台，保活会被系统拒绝并退回定位；现在回到前台会自动重试。系统不支持新通知时仍用定位保活。
+    <br />· 以上未实车验证。</p>
   <p class="note"><strong>v0.27.7 更新</strong>：
     <br />· 车辆充电时自动保活：打开一次 App 读到充电中后，切到后台也每 90 秒记录一次电量（只读，不发车控），充电曲线和预计充满时间不再断档。
     <br />· 保活期间用低功耗定位并常驻一条系统通知；充满、拔枪、15 分钟读不到数据或满 12 小时自动停止。没有定位权限时只在前台记录。
@@ -259,7 +263,7 @@
         <li>查 UDID、安装：<pre><code>hdc list targets
 hdc shell bm get --udid
 hdc install -r zeehox-cast-1.0.9.hap     # 投屏版
-hdc install -r zeehox-full-0.27.7.hap    # 完整版</code></pre></li>
+hdc install -r zeehox-full-0.27.8.hap    # 完整版</code></pre></li>
       </ol>
       <p class="muted">重新发布前下载的已签名包装不上。卸载：投屏版 <code>hdc uninstall com.arter.zeehox.cast</code>，完整版 <code>hdc uninstall com.arter.zeehoo</code>。</p>
     </div>
@@ -268,7 +272,7 @@ hdc install -r zeehox-full-0.27.7.hap    # 完整版</code></pre></li>
   <section class="method" data-method="hokit" id="hokit">
     <div class="card">
       <h3>手机上用 hokit</h3>
-      <p>只有一台鸿蒙手机时可用。在手机浏览器里下载未签名包（投屏版 <a href="./zeehox-cast-1.0.9-unsigned.hap">zeehox-cast-1.0.9-unsigned.hap</a>，完整版 <a href="./zeehox-full-0.27.7-unsigned.hap">zeehox-full-0.27.7-unsigned.hap</a>），手机打开开发者模式，再用 hokit 登录你自己的华为账号，选中这个文件签名并安装。不用把 UDID 发给开发者。</p>
+      <p>只有一台鸿蒙手机时可用。在手机浏览器里下载未签名包（投屏版 <a href="./zeehox-cast-1.0.9-unsigned.hap">zeehox-cast-1.0.9-unsigned.hap</a>，完整版 <a href="./zeehox-full-0.27.8-unsigned.hap">zeehox-full-0.27.8-unsigned.hap</a>），手机打开开发者模式，再用 hokit 登录你自己的华为账号，选中这个文件签名并安装。不用把 UDID 发给开发者。</p>
       <p>只用未签名包，已签名包重新签名也装不上。包名 <code>com.arter.zeehox.cast</code> 和 <code>com.arter.zeehoo</code> 都已登记在开发者账号下，hokit 若提示包名被占用并改用别的包名，装上后能否打开还没验证过。</p>
       <p class="muted">完整步骤：<a href="https://zeehox.github.io/zeehox-pages/install.html#hokit">安装说明 · 手机上用 hokit</a>。</p>
     </div>

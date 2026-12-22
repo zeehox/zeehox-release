@@ -6,9 +6,9 @@
     "url": "https://zeehox.github.io/zeehox-release/"
   },
   "full": {
-    "versionCode": 82,
-    "versionName": "0.27.7",
-    "note": "车辆充电时自动保活：打开一次 App 读到充电中后，切到后台也每 90 秒记录一次电量，期间常驻一条通知；充满、拔枪、15 分钟读不到数据或满 12 小时自动停止。未实车验证。",
+    "versionCode": 83,
+    "versionName": "0.27.8",
+    "note": "充电保活改为「充电记录」通知，显示电量和进度环，和投屏通知分开；修复读到充电时 App 在后台导致保活退回定位。未实车验证。",
     "url": "https://www.sydxky.cn/detail.php?id=1788"
   }
 }
