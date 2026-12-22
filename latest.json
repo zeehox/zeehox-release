@@ -6,9 +6,9 @@
     "url": "https://zeehox.github.io/zeehox-release/"
   },
   "full": {
-    "versionCode": 74,
-    "versionName": "0.26.0",
-    "note": "导航码表语音播报；修复导航码表定位与路线偏移；修复高德导航锁定后无法解锁；设置项补全单位；修复壁纸开关；自定义按键界面重做；子页面底部渐隐；移除回放投屏车机；未实车验证",
+    "versionCode": 75,
+    "versionName": "0.27.0",
+    "note": "导航码表车头朝上，位置改成电动车动画。速度和剩余放在左侧。说明集中到帮助页。投屏页重新排过。虚拟码表开始导航时自动投屏。只有投屏进行中才后台保活。未实车验证。",
     "url": "https://www.sydxky.cn/detail.php?id=1788"
   }
 }
