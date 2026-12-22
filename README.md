@@ -5,7 +5,7 @@ ZeehoX 是 **HarmonyOS NEXT** 应用，有两个版本，可以同时安装：
 | | ZeehoX 投屏 | ZeehoX 完整版 |
 |---|---|---|
 | 包名 | `com.arter.zeehox.cast` | `com.arter.zeehoo` |
-| 当前版本 | v1.0.9（`versionCode` 76） | v0.27.1（`versionCode` 76） |
+| 当前版本 | v1.0.9（`versionCode` 76） | v0.27.2（`versionCode` 77） |
 | 登录 | 不需要 | 需要极核账号（手机号验证码或导入 Token） |
 | 功能 | 虚拟码表、整屏镜像、导航码表投到仪表 | 投屏全部功能，另有车况、远程控车、车辆设置、骑行记录与回放、消息、胎压、OTA 信息、NFC 钥匙、分享车辆等 |
 
@@ -21,8 +21,8 @@ ZeehoX 是 **HarmonyOS NEXT** 应用，有两个版本，可以同时安装：
 |---|---|---|
 | [`zeehox-cast-1.0.9.hap`](./zeehox-cast-1.0.9.hap)（投屏版，已签名） | 约 1.9 MB | `a9632666fd6c24cbb6e73da12a2d7036ce292fe2b58f9391d99777660b0df028` |
 | [`zeehox-cast-1.0.9-unsigned.hap`](./zeehox-cast-1.0.9-unsigned.hap)（投屏版，未签名） | 约 1.9 MB | `b316af3b758615b0d1657bd4e9057c9ec7031b06794ffda2f3b0fad0d95783c3` |
-| [`zeehox-full-0.27.1.hap`](./zeehox-full-0.27.1.hap)（完整版，已签名） | 约 98.0 MB | `a956b3bf4f39a6e71fee7220546a2b83ad2e4e7399ae7ab86758efff36b13e26` |
-| [`zeehox-full-0.27.1-unsigned.hap`](./zeehox-full-0.27.1-unsigned.hap)（完整版，未签名） | 约 97.9 MB | `261ced396cd77269345cd54355a8dbc474cede3fca452ed5b750256a0f8a391f` |
+| [`zeehox-full-0.27.2.hap`](./zeehox-full-0.27.2.hap)（完整版，已签名） | 约 98.1 MB | `2a5fb53f5deaacc76f22be366446ea9ed5f368cd9cb94ba9d316c5e7289bcfba` |
+| [`zeehox-full-0.27.2-unsigned.hap`](./zeehox-full-0.27.2-unsigned.hap)（完整版，未签名） | 约 97.9 MB | `de484bc626e8e782bcbe3bf913573b69fb9bf63bc09c4a6f05758c05f4f1eb61` |
 
 两个 App 启动时会读取 [`latest.json`](./latest.json) 提示新版本，也可以在 App 里手动「检查更新」。
 
@@ -33,6 +33,12 @@ ZeehoX 是 **HarmonyOS NEXT** 应用，有两个版本，可以同时安装：
 - 去掉高德地图组件。镜像模式不再提供高德实景导航。安装包从约 97 MB 降到约 1.9 MB。
 - 导航码表的地点改用系统地图服务，路线改用 OpenStreetMap。地图放大，接近路口时提示转向。
 - 码表速度会刷新。导航定位改为有新位置就更新，码表帧率提到 20。
+- 以上未实车验证。
+
+**完整版 v0.27.2**
+
+- 页面改为全屏沉浸：内容和壁纸延伸到状态栏和底部导航条下面，上下滑动不再有留白。
+- 首页卡片可调透明度：在「首页壁纸」里新增「卡片不透明度」滑块（30%–100%），调低后能透出壁纸。
 - 以上未实车验证。
 
 **完整版 v0.27.1**
@@ -117,7 +123,7 @@ ZeehoX 是 **HarmonyOS NEXT** 应用，有两个版本，可以同时安装：
 ```bash
 hdc list targets                              # 确认设备已连接
 hdc install -r zeehox-cast-1.0.9.hap          # 投屏版
-hdc install -r zeehox-full-0.27.1.hap         # 完整版
+hdc install -r zeehox-full-0.27.2.hap         # 完整版
 hdc uninstall com.arter.zeehox.cast           # 卸载投屏版
 hdc uninstall com.arter.zeehoo                # 卸载完整版
 ```
@@ -129,7 +135,7 @@ hdc uninstall com.arter.zeehoo                # 卸载完整版
 只有一台鸿蒙手机时：
 
 1. 手机打开开发者模式；
-2. 在手机浏览器里下载对应版本的未签名包（投屏版 [`zeehox-cast-1.0.9-unsigned.hap`](./zeehox-cast-1.0.9-unsigned.hap)，完整版 [`zeehox-full-0.27.1-unsigned.hap`](./zeehox-full-0.27.1-unsigned.hap)）；
+2. 在手机浏览器里下载对应版本的未签名包（投屏版 [`zeehox-cast-1.0.9-unsigned.hap`](./zeehox-cast-1.0.9-unsigned.hap)，完整版 [`zeehox-full-0.27.2-unsigned.hap`](./zeehox-full-0.27.2-unsigned.hap)）；
 3. 打开 hokit，用你自己的华为账号登录；
 4. 在 hokit 里选中这个未签名包，按提示签名并安装。
 
