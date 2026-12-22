@@ -6,9 +6,9 @@
     "url": "https://zeehox.github.io/zeehox-release/"
   },
   "full": {
-    "versionCode": 79,
-    "versionName": "0.27.4",
-    "note": "停车位置同时标出车和你的位置，可一键步行导航寻车；轨迹回放和停车地图改用高德地图，不再使用花瓣地图；导航算路失败按原因提示。自己签名安装需填写自己的高德 Key。未实车验证。",
+    "versionCode": 80,
+    "versionName": "0.27.5",
+    "note": "页面真正全屏，隐藏顶部状态栏，修复顶部白边；首页壁纸可在仿主页预览上双指缩放、拖动调整，并新增文字颜色（浅色 / 深色）让换壁纸后文字看得清。未实车验证。",
     "url": "https://www.sydxky.cn/detail.php?id=1788"
   }
 }
