@@ -6,9 +6,9 @@
     "url": "https://zeehox.github.io/zeehox-release/"
   },
   "full": {
-    "versionCode": 78,
-    "versionName": "0.27.3",
-    "note": "码表主题新增 ZeehoX 主题源，点「刷新」自动下载和更新主题，也支持「本地添加」主题 zip；首个自制主题「赛罗 vs 贝利亚 · 极速对决」：骑行时两人赛跑，停车判定输赢，胜者跳舞。未实车验证。",
+    "versionCode": 79,
+    "versionName": "0.27.4",
+    "note": "停车位置同时标出车和你的位置，可一键步行导航寻车；轨迹回放和停车地图改用高德地图，不再使用花瓣地图；导航算路失败按原因提示。自己签名安装需填写自己的高德 Key。未实车验证。",
     "url": "https://www.sydxky.cn/detail.php?id=1788"
   }
 }
