@@ -6,9 +6,9 @@
     "url": "https://zeehox.github.io/zeehox-release/"
   },
   "full": {
-    "versionCode": 80,
-    "versionName": "0.27.5",
-    "note": "页面真正全屏，隐藏顶部状态栏，修复顶部白边；首页壁纸可在仿主页预览上双指缩放、拖动调整，并新增文字颜色（浅色 / 深色）让换壁纸后文字看得清。未实车验证。",
+    "versionCode": 81,
+    "versionName": "0.27.6",
+    "note": "充电时 App 在前台每 90 秒自动刷新充电数据，曲线和预计充满更连续；首页充电卡新增「充满提醒」，到预计时间发通知（默认关闭，按本机记录估算）。未实车验证。",
     "url": "https://www.sydxky.cn/detail.php?id=1788"
   }
 }
