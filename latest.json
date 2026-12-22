@@ -6,9 +6,9 @@
     "url": "https://zeehox.github.io/zeehox-release/"
   },
   "full": {
-    "versionCode": 75,
-    "versionName": "0.27.0",
-    "note": "导航码表车头朝上，位置改成电动车动画。速度和剩余放在左侧。说明集中到帮助页。投屏页重新排过。虚拟码表开始导航时自动投屏。只有投屏进行中才后台保活。未实车验证。",
+    "versionCode": 76,
+    "versionName": "0.27.1",
+    "note": "镜像实景导航选电动车时，如果高德 Key 没有开通电动车导航（报 10012），会弹出提示，可一键改用自行车重新导航；之后在投屏页选电动车会提前提醒。安装说明新增推荐方式「鸿蒙HDC助手」。未实车验证。",
     "url": "https://www.sydxky.cn/detail.php?id=1788"
   }
 }
