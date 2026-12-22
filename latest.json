@@ -6,9 +6,9 @@
     "url": "https://zeehox.github.io/zeehox-release/"
   },
   "full": {
-    "versionCode": 77,
-    "versionName": "0.27.2",
-    "note": "页面改为全屏沉浸，内容和壁纸延伸到状态栏和底部导航条下面，上下滑动不再有留白。首页壁纸新增「卡片不透明度」滑块（30%–100%），调低后卡片能透出壁纸。未实车验证。",
+    "versionCode": 78,
+    "versionName": "0.27.3",
+    "note": "码表主题新增 ZeehoX 主题源，点「刷新」自动下载和更新主题，也支持「本地添加」主题 zip；首个自制主题「赛罗 vs 贝利亚 · 极速对决」：骑行时两人赛跑，停车判定输赢，胜者跳舞。未实车验证。",
     "url": "https://www.sydxky.cn/detail.php?id=1788"
   }
 }

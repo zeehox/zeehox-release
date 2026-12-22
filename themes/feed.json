@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "name": "ZeehoX 主题源",
+  "description": "ZeehoX 自制码表主题",
+  "themes": [
+    {
+      "id": "com.zeehox.style.zero-vs-belial",
+      "name": "赛罗 vs 贝利亚 · 极速对决",
+      "version": "1.0.0",
+      "author": "arter",
+      "description": "骑行时赛罗与贝利亚在跑道上赛跑，双方配速随机变化并会突然冲刺；每次停车判定本局输赢，胜者跳舞、败者抱头，并累计本次投屏战绩。中间显示实时车速。角色为矢量绘制的同人造型。",
+      "downloadUrl": "https://zeehox.github.io/zeehox-release/themes/dist/com.zeehox.style.zero-vs-belial.zip",
+      "sha256": "f8cd88b2cce453921c3f28607c72b34c3a5f300adfacd12765a33989e29e9d01",
+      "sizeBytes": 102139,
+      "shortTag": "赛罗对决",
+      "previewUrl": "https://zeehox.github.io/zeehox-release/themes/previews/com.zeehox.style.zero-vs-belial.png"
+    }
+  ]
+}
