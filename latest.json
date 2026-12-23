@@ -6,9 +6,9 @@
     "url": "https://zeehox.github.io/zeehox-release/"
   },
   "full": {
-    "versionCode": 84,
-    "versionName": "0.28.0",
-    "note": "熄屏导航：手机锁屏后车机继续导航；出发前在手机上比较多条路线再同步给车机，车机显示红绿灯与行程统计。首页改版（导航 / 码表投屏 / 镜像、家和公司一键出发），账号与钥匙分享可改名，步行寻车可用手机地图。修复首页导航回家闪退。自签需在 Profile 勾选受限权限 ACCESS_VIRTUAL_SCREEN。未实车验证。",
+    "versionCode": 85,
+    "versionName": "0.28.1",
+    "note": "投屏期间每 3 分钟自动刷新电量和续航，骑行中码表和主题上的数字会跟着更新。步行寻车直接打开手机地图 App，去掉 App 内步行导航。帮助页补充高德两种 Key 的区别。自签需在 Profile 勾选受限权限 ACCESS_VIRTUAL_SCREEN。未实车验证。",
     "url": "https://www.sydxky.cn/detail.php?id=1788"
   }
 }
