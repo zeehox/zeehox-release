@@ -6,9 +6,9 @@
     "url": "https://zeehox.github.io/zeehox-release/"
   },
   "full": {
-    "versionCode": 88,
-    "versionName": "0.28.4",
-    "note": "所有码表主题底部新增行程栏（已骑时长、里程、均速、最高速、急刹、停车等待），可按主题关闭。车机已显示电量和时间，内置样式和自带主题不再重复显示电量、续航和时钟，改显示本次最高速。主题「赛罗 vs 贝利亚」更新到 1.2.6。自签需在 Profile 勾选受限权限 ACCESS_VIRTUAL_SCREEN。未实车验证。",
+    "versionCode": 89,
+    "versionName": "0.28.5",
+    "note": "任务积分页可直接完成点赞、分享、发帖，也可一键完成当日任务；连续签到满 30 天的整数倍时可领取连签盲盒。每次执行前会确认，完成状态以极核任务回读为准。三维街道导航投屏降为 15 帧、4 Mbps，减少发热。客机驾驶舱、战斗机 HUD、赛罗 vs 贝利亚会避开底部行程栏，主题分别更新到 1.1.1、1.1.1、1.2.7。自签需在 Profile 勾选受限权限 ACCESS_VIRTUAL_SCREEN。未实车验证。",
     "url": "https://www.sydxky.cn/detail.php?id=1788"
   }
 }
