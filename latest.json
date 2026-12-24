@@ -6,9 +6,9 @@
     "url": "https://zeehox.github.io/zeehox-release/"
   },
   "full": {
-    "versionCode": 90,
-    "versionName": "0.28.6",
-    "note": "首页下拉刷新时一并同步最近 7 天的骑行记录和今日行程，骑行卡片和骑行记录页不再停在旧数据。签名白名单新增 1 台设备。自签需在 Profile 勾选受限权限 ACCESS_VIRTUAL_SCREEN。未实车验证。",
+    "versionCode": 92,
+    "versionName": "0.28.8",
+    "note": "完整版应用名改为「几何骑行」。高德内置 Key 报 1008 时，会提示安装包是否为自签，并引导填写自己的 Key。签名白名单新增 2 台设备。自签需在 Profile 勾选受限权限 ACCESS_VIRTUAL_SCREEN。未实车验证。",
     "url": "https://www.sydxky.cn/detail.php?id=1788"
   }
 }

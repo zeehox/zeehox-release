@@ -5,7 +5,7 @@ ZeehoX 是 **HarmonyOS NEXT** 应用，有两个版本，可以同时安装：
 | | ZeehoX 投屏 | ZeehoX 完整版 |
 |---|---|---|
 | 包名 | `com.arter.zeehox.cast` | `com.arter.zeehoo` |
-| 当前版本 | v1.0.9（`versionCode` 76） | v0.28.6（`versionCode` 90） |
+| 当前版本 | v1.0.9（`versionCode` 76） | v0.28.8（`versionCode` 92） |
 | 登录 | 不需要 | 需要极核账号（手机号验证码或导入 Token） |
 | 功能 | 虚拟码表、整屏镜像、导航码表投到仪表 | 投屏全部功能，另有车况、远程控车、车辆设置、骑行记录与回放、消息、胎压、OTA 信息、NFC 钥匙、分享车辆等 |
 
@@ -21,7 +21,7 @@ ZeehoX 是 **HarmonyOS NEXT** 应用，有两个版本，可以同时安装：
 |---|---|---|
 | [`zeehox-cast-1.0.9.hap`](./zeehox-cast-1.0.9.hap)（投屏版，已签名） | 约 1.9 MB | `a9632666fd6c24cbb6e73da12a2d7036ce292fe2b58f9391d99777660b0df028` |
 | [`zeehox-cast-1.0.9-unsigned.hap`](./zeehox-cast-1.0.9-unsigned.hap)（投屏版，未签名） | 约 1.9 MB | `b316af3b758615b0d1657bd4e9057c9ec7031b06794ffda2f3b0fad0d95783c3` |
-| [HAP Store · ZeehoX](https://www.sydxky.cn/detail.php?id=1788)（完整版 v0.28.6，已签名） | 约 98.9 MB | 以 HAP Store 为准 |
+| [HAP Store · ZeehoX](https://www.sydxky.cn/detail.php?id=1788)（完整版 v0.28.8，已签名） | 约 98.9 MB | 以 HAP Store 为准 |
 
 完整版从 0.28.0 起只在 [HAP Store](https://www.sydxky.cn/detail.php?id=1788) 发布，本仓库不再提供完整版安装包。
 
@@ -36,10 +36,11 @@ ZeehoX 是 **HarmonyOS NEXT** 应用，有两个版本，可以同时安装：
 - 码表速度会刷新。导航定位改为有新位置就更新，码表帧率提到 20。
 - 以上未实车验证。
 
-**完整版 v0.28.6**
+**完整版 v0.28.8**
 
-- 首页下拉刷新时一并同步最近 7 天的骑行记录和今日行程，骑行卡片和骑行记录页不再停在旧数据。
-- 签名白名单新增 1 台设备。
+- 完整版应用名改为「几何骑行」。
+- 高德内置 Key 报 1008 时，提示安装包是否为自签，并引导填写自己的 Key。
+- 签名白名单新增 2 台设备。
 - 以上未实车验证。
 
 **完整版 v0.28.5**
