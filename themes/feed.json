@@ -50,6 +50,18 @@
       "sizeBytes": 90404,
       "shortTag": "云端巡航",
       "previewUrl": "https://zeehox.github.io/zeehox-release/themes/previews/com.zeehox.style.sky-cruise.png"
+    },
+    {
+      "id": "com.zeehox.style.lane-guide",
+      "name": "前方引导 · 路口",
+      "version": "1.1.0",
+      "author": "arter",
+      "description": "导航时把前方画成三维示意街道：路线沿当前导航折线延伸，路口、楼块和灰色灯柱是布景，不是实景，也不表示信号灯或行人。画面上方显示转向、距离和路名。左侧显示速度、剩余路程和预计到达。预览里会演示左转、直行和右转。底层地图仍在渲染，再叠一层三维画面，比普通导航码表更耗电，手机也更容易发热。",
+      "downloadUrl": "https://zeehox.github.io/zeehox-release/themes/dist/com.zeehox.style.lane-guide.zip",
+      "sha256": "96ed2ebec5122d5112f90676bb308cbc05e327f7c9dfd9bd8090813834ee01b3",
+      "sizeBytes": 53455,
+      "shortTag": "前方引导",
+      "previewUrl": "https://zeehox.github.io/zeehox-release/themes/previews/com.zeehox.style.lane-guide.png"
     }
   ]
 }
