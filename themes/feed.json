@@ -6,12 +6,12 @@
     {
       "id": "com.zeehox.style.zero-vs-belial",
       "name": "赛罗 vs 贝利亚 · 极速对决",
-      "version": "1.2.0",
+      "version": "1.2.5",
       "author": "arter",
-      "description": "骑行时奥特曼与怪兽赛跑，角色与战场取自「光之巨人」游戏的像素精灵：首局赛罗对贝利亚，之后每局轮换迪迦、赛文、梦比优斯、初代、欧布、捷德、戴拿、盖亚、泰迦、Z 与杰顿、巴尔坦、哥莫拉、雷德王、艾雷王、金古桥、超杰顿、贝利亚兽等角色，其余角色和王者、诺亚在看台当观众为本阵营欢呼。战场在城市、废墟、月面之间轮换。30 km/h 以内随机配速；30–35 奥特曼加成，35–40 怪兽加成，40–45 必杀技对轰轮流加成，45–50 极限爆发落后方追击；50 km/h 以上保持 10 秒进入飞行模式。每次停车判定输赢并累计阵营战绩。",
+      "description": "骑行时奥特曼与怪兽赛跑：首局赛罗对贝利亚，之后每局轮换迪迦、赛文、梦比优斯、初代、欧布、捷德、戴拿、盖亚、泰迦、泽塔与杰顿、巴尔坦、哥莫拉、雷德王、艾雷王、金古桥、超杰顿、兽装贝利亚，其余角色和奥特之王、诺亚在看台为本阵营欢呼。战场在城市、废墟、月面之间轮换。30 km/h 以内随机配速；30–35 奥特曼加成，35–40 怪兽加成，40–45 必杀技对轰轮流加成，45–50 极限爆发落后方追击；50 km/h 以上保持 10 秒进入飞行模式。每次停车判定输赢并累计阵营战绩。角色为矢量绘制。",
       "downloadUrl": "https://zeehox.github.io/zeehox-release/themes/dist/com.zeehox.style.zero-vs-belial.zip",
-      "sha256": "70cdf3321826775af53a961da1511d88cc99dcc5f58bca1b6270005b56000519",
-      "sizeBytes": 6587171,
+      "sha256": "df35cba882ef75fec6aeec29fa8cb320f2e7f00bdf80cd3962f4aaa1244847d2",
+      "sizeBytes": 122751,
       "shortTag": "赛罗对决",
       "previewUrl": "https://zeehox.github.io/zeehox-release/themes/previews/com.zeehox.style.zero-vs-belial.png"
     },

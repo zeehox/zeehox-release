@@ -6,9 +6,9 @@
     "url": "https://zeehox.github.io/zeehox-release/"
   },
   "full": {
-    "versionCode": 85,
-    "versionName": "0.28.1",
-    "note": "投屏期间每 3 分钟自动刷新电量和续航，骑行中码表和主题上的数字会跟着更新。步行寻车直接打开手机地图 App，去掉 App 内步行导航。帮助页补充高德两种 Key 的区别。自签需在 Profile 勾选受限权限 ACCESS_VIRTUAL_SCREEN。未实车验证。",
+    "versionCode": 87,
+    "versionName": "0.28.3",
+    "note": "新增电池、今日骑行、本月行程与里程桌面卡片，卡片后台刷新。骑行和电动车导航也显示红绿灯，车标可选。码表主题「赛罗 vs 贝利亚」改为矢量绘制并内置进安装包。自签需在 Profile 勾选受限权限 ACCESS_VIRTUAL_SCREEN。未实车验证。",
     "url": "https://www.sydxky.cn/detail.php?id=1788"
   }
 }
