@@ -6,12 +6,12 @@
     {
       "id": "com.zeehox.style.zero-vs-belial",
       "name": "赛罗 vs 贝利亚 · 极速对决",
-      "version": "1.4.0",
+      "version": "1.2.7",
       "author": "arter",
-      "description": "骑行时英雄与怪兽赛跑，英雄阵营有奥特曼和原创的飞机小队（红隼号、蓝鲸号、金雀号、青柠号、樱花号，会变形的小飞机机器人），可选混合、只奥特曼或只飞机小队：首局赛罗对贝利亚，之后每局轮换迪迦、赛文、梦比优斯、初代、欧布、捷德、戴拿、盖亚、泰迦、泽塔与杰顿、巴尔坦、哥莫拉、雷德王、艾雷王、金古桥、超杰顿、兽装贝利亚，其余角色和奥特之王、诺亚在看台为本阵营欢呼。战场在城市、废墟、月面之间轮换。30 km/h 以内随机配速；30–50 km/h 看车速奇偶：奇数英雄加速，偶数怪兽加速，同一奇偶保持越久连击越高，加速时攒能量；正好 40 km/h 时能量满的一方放必杀把对手击退 6 米，否则落后方发光线让对手减速，光线飞来 1 秒内提速 2 km/h 可闪避、提速 4 km/h 可反弹；路上随机飘来结晶，到达时按车速奇偶归属并冲刺 3 秒；落后超过 20 米变身强化；每 1 公里一小局，停车按小局数定输赢；50 km/h 以上保持 10 秒进入飞行模式。每局结果累计阵营战绩。角色为矢量绘制。",
+      "description": "骑行时奥特曼与怪兽赛跑：首局赛罗对贝利亚，之后每局轮换迪迦、赛文、梦比优斯、初代、欧布、捷德、戴拿、盖亚、泰迦、泽塔与杰顿、巴尔坦、哥莫拉、雷德王、艾雷王、金古桥、超杰顿、兽装贝利亚，其余角色和奥特之王、诺亚在看台为本阵营欢呼。战场在城市、废墟、月面之间轮换。30 km/h 以内随机配速；30–35 奥特曼加成，35–40 怪兽加成，40–45 必杀技对轰轮流加成，45–50 极限爆发落后方追击；50 km/h 以上保持 10 秒进入飞行模式。每次停车判定输赢并累计阵营战绩。角色为矢量绘制。",
       "downloadUrl": "https://zeehox.github.io/zeehox-release/themes/dist/com.zeehox.style.zero-vs-belial.zip",
-      "sha256": "de0dd68b83d426daac907ea8112494b4b3274105973ff39b23820ac8f8ab1c78",
-      "sizeBytes": 139426,
+      "sha256": "d64308f7628c1b1742a3efae249f2aaa42a5f6619d75c0d312d42e4743badddc",
+      "sizeBytes": 133501,
       "shortTag": "赛罗对决",
       "previewUrl": "https://zeehox.github.io/zeehox-release/themes/previews/com.zeehox.style.zero-vs-belial.png"
     },
@@ -290,6 +290,18 @@
       "sizeBytes": 53687,
       "shortTag": "曲速星流",
       "previewUrl": "https://zeehox.github.io/zeehox-release/themes/previews/com.zeehox.style.warp-tunnel.png"
+    },
+    {
+      "id": "com.zeehox.style.ultra-kaiju-race",
+      "name": "奥特曼 · 怪兽赛跑",
+      "version": "1.0.0",
+      "author": "arter",
+      "description": "社区版英雄与怪兽赛跑，和内置的赛罗对决不冲突。骑行时英雄与怪兽赛跑，英雄阵营有奥特曼和原创的飞机小队（红隼号、蓝鲸号、金雀号、青柠号、樱花号，会变形的小飞机机器人），可选混合、只奥特曼或只飞机小队：首局赛罗对贝利亚，之后每局轮换迪迦、赛文、梦比优斯、初代、欧布、捷德、戴拿、盖亚、泰迦、泽塔与杰顿、巴尔坦、哥莫拉、雷德王、艾雷王、金古桥、超杰顿、兽装贝利亚，其余角色和奥特之王、诺亚在看台为本阵营欢呼。战场在城市、废墟、月面之间轮换。30 km/h 以内随机配速；30–50 km/h 看车速奇偶：奇数英雄加速，偶数怪兽加速，同一奇偶保持越久连击越高，加速时攒能量；正好 40 km/h 时能量满的一方放必杀把对手击退 6 米，否则落后方发光线让对手减速，光线飞来 1 秒内提速 2 km/h 可闪避、提速 4 km/h 可反弹；路上随机飘来结晶，到达时按车速奇偶归属并冲刺 3 秒；落后超过 20 米变身强化；每 1 公里一小局，停车按小局数定输赢；50 km/h 以上保持 10 秒进入飞行模式。每局结果累计阵营战绩。角色为矢量绘制。",
+      "downloadUrl": "https://zeehox.github.io/zeehox-release/themes/dist/com.zeehox.style.ultra-kaiju-race.zip",
+      "sha256": "b1671a97d88b574500dea7036a6973415d8788d88a104d005239adaa1e84ce9f",
+      "sizeBytes": 139449,
+      "shortTag": "奥特赛跑",
+      "previewUrl": "https://zeehox.github.io/zeehox-release/themes/previews/com.zeehox.style.ultra-kaiju-race.png"
     }
   ]
 }
